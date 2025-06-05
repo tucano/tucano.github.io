@@ -5,55 +5,62 @@
     <link>https://tucano.github.io/projects/</link>
     <description>Recent content in Projects on Tucano Profile Page</description>
     <image>
+      <title>Tucano Profile Page</title>
       <url>https://tucano.github.io/img</url>
       <link>https://tucano.github.io/img</link>
     </image>
-    <generator>Hugo -- gohugo.io</generator>
-    <lastBuildDate>Sat, 11 Mar 2017 00:00:00 +0000</lastBuildDate><atom:link href="https://tucano.github.io/projects/index.xml" rel="self" type="application/rss+xml" />
+    <generator>Hugo -- 0.147.5</generator>
+    <language>en</language>
+    <lastBuildDate>Sat, 11 Mar 2017 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://tucano.github.io/projects/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Uselessmachine</title>
       <link>https://tucano.github.io/projects/uselessmachine/</link>
       <pubDate>Sat, 11 Mar 2017 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/projects/uselessmachine/</guid>
       <description>A mobile sandbox game</description>
     </item>
-    
+    <item>
+      <title>Bpipe Config</title>
+      <link>https://tucano.github.io/projects/bpipe_config/</link>
+      <pubDate>Mon, 13 Jul 2015 00:00:00 +0000</pubDate>
+      <guid>https://tucano.github.io/projects/bpipe_config/</guid>
+      <description>bpipe-config is a configuration and reporting software for bpipe.</description>
+    </item>
+    <item>
+      <title>GFU Pipelines</title>
+      <link>https://tucano.github.io/projects/gfu_pipelines/</link>
+      <pubDate>Mon, 13 Jul 2015 00:00:00 +0000</pubDate>
+      <guid>https://tucano.github.io/projects/gfu_pipelines/</guid>
+      <description>bpipe pipelines used some years ago at the HSR Unit</description>
+    </item>
     <item>
       <title>Playgene</title>
       <link>https://tucano.github.io/projects/playgene/</link>
       <pubDate>Sat, 16 Jun 2012 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/projects/playgene/</guid>
       <description>Flash app able to convert DNA strings into music</description>
     </item>
-    
     <item>
       <title>Resistenziade</title>
       <link>https://tucano.github.io/projects/resistenziade/</link>
       <pubDate>Sat, 16 Jun 2012 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/projects/resistenziade/</guid>
       <description>Events experienced over the years 1943-1945</description>
     </item>
-    
     <item>
       <title>MTRandom</title>
       <link>https://tucano.github.io/projects/mtrandom/</link>
       <pubDate>Tue, 17 Apr 2012 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/projects/mtrandom/</guid>
       <description>An alternative Random library for Unity3d designed to generate uniform Pseudo-Random deviates</description>
     </item>
-    
     <item>
       <title>The Incredible Machine</title>
       <link>https://tucano.github.io/projects/incrediblemachine/</link>
       <pubDate>Fri, 24 Feb 2012 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/projects/incrediblemachine/</guid>
       <description>The Incredible Machine was a Rube Goldberg machine with a Lego&amp;amp;trade; mindstorm elevator</description>
     </item>
-    
   </channel>
 </rss>

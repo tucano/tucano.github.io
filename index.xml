@@ -5,173 +5,153 @@
     <link>https://tucano.github.io/</link>
     <description>Recent content on Tucano Profile Page</description>
     <image>
+      <title>Tucano Profile Page</title>
       <url>https://tucano.github.io/img</url>
       <link>https://tucano.github.io/img</link>
     </image>
-    <generator>Hugo -- gohugo.io</generator>
-    <lastBuildDate>Mon, 21 Nov 2022 10:29:43 +0100</lastBuildDate><atom:link href="https://tucano.github.io/index.xml" rel="self" type="application/rss+xml" />
+    <generator>Hugo -- 0.147.5</generator>
+    <language>en</language>
+    <lastBuildDate>Tue, 22 Nov 2022 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://tucano.github.io/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Variables | Front Matter</title>
       <link>https://tucano.github.io/docs/papermod-variables/</link>
       <pubDate>Mon, 21 Nov 2022 10:29:43 +0100</pubDate>
-      
       <guid>https://tucano.github.io/docs/papermod-variables/</guid>
       <description>List of Front Matter variables used by PaperMod</description>
     </item>
-    
     <item>
       <title>About Me</title>
       <link>https://tucano.github.io/docs/about/</link>
       <pubDate>Fri, 18 Nov 2022 12:09:53 +0100</pubDate>
-      
       <guid>https://tucano.github.io/docs/about/</guid>
       <description>Davide Tucano Rambaldi</description>
     </item>
-    
+    <item>
+      <title>Rich Content</title>
+      <link>https://tucano.github.io/docs/rich-content/</link>
+      <pubDate>Tue, 22 Nov 2022 00:00:00 +0000</pubDate>
+      <guid>https://tucano.github.io/docs/rich-content/</guid>
+      <description>A brief description of Hugo Shortcodes</description>
+    </item>
     <item>
       <title>Icons</title>
       <link>https://tucano.github.io/docs/icons/</link>
       <pubDate>Fri, 18 Nov 2022 20:34:07 +0100</pubDate>
-      
       <guid>https://tucano.github.io/docs/icons/</guid>
       <description>Icons test</description>
     </item>
-    
     <item>
       <title>Asciiart Support</title>
       <link>https://tucano.github.io/docs/asciiart-support/</link>
       <pubDate>Fri, 18 Nov 2022 15:23:18 +0100</pubDate>
-      
       <guid>https://tucano.github.io/docs/asciiart-support/</guid>
       <description>Test Asciiart aupport</description>
     </item>
-    
     <item>
       <title>Svg Support</title>
       <link>https://tucano.github.io/docs/svg-support/</link>
       <pubDate>Fri, 18 Nov 2022 15:04:00 +0100</pubDate>
-      
       <guid>https://tucano.github.io/docs/svg-support/</guid>
       <description>html inline with svg</description>
     </item>
-    
     <item>
       <title>Markdown syntax</title>
       <link>https://tucano.github.io/docs/markdown-syntax/</link>
       <pubDate>Fri, 18 Nov 2022 12:09:53 +0100</pubDate>
-      
       <guid>https://tucano.github.io/docs/markdown-syntax/</guid>
       <description>sample of basic Markdown syntax</description>
     </item>
-    
     <item>
       <title>Uselessmachine</title>
       <link>https://tucano.github.io/projects/uselessmachine/</link>
       <pubDate>Sat, 11 Mar 2017 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/projects/uselessmachine/</guid>
       <description>A mobile sandbox game</description>
     </item>
-    
+    <item>
+      <title>Bpipe Config</title>
+      <link>https://tucano.github.io/projects/bpipe_config/</link>
+      <pubDate>Mon, 13 Jul 2015 00:00:00 +0000</pubDate>
+      <guid>https://tucano.github.io/projects/bpipe_config/</guid>
+      <description>bpipe-config is a configuration and reporting software for bpipe.</description>
+    </item>
+    <item>
+      <title>GFU Pipelines</title>
+      <link>https://tucano.github.io/projects/gfu_pipelines/</link>
+      <pubDate>Mon, 13 Jul 2015 00:00:00 +0000</pubDate>
+      <guid>https://tucano.github.io/projects/gfu_pipelines/</guid>
+      <description>bpipe pipelines used some years ago at the HSR Unit</description>
+    </item>
     <item>
       <title>FlowFit</title>
       <link>https://tucano.github.io/papers/flowfit/</link>
       <pubDate>Tue, 15 Jul 2014 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/papers/flowfit/</guid>
       <description>FLowFit Paper</description>
     </item>
-    
     <item>
       <title>Playgene</title>
       <link>https://tucano.github.io/projects/playgene/</link>
       <pubDate>Sat, 16 Jun 2012 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/projects/playgene/</guid>
       <description>Flash app able to convert DNA strings into music</description>
     </item>
-    
     <item>
       <title>Resistenziade</title>
       <link>https://tucano.github.io/projects/resistenziade/</link>
       <pubDate>Sat, 16 Jun 2012 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/projects/resistenziade/</guid>
       <description>Events experienced over the years 1943-1945</description>
     </item>
-    
     <item>
       <title>MTRandom</title>
       <link>https://tucano.github.io/projects/mtrandom/</link>
       <pubDate>Tue, 17 Apr 2012 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/projects/mtrandom/</guid>
       <description>An alternative Random library for Unity3d designed to generate uniform Pseudo-Random deviates</description>
     </item>
-    
     <item>
       <title>The Incredible Machine</title>
       <link>https://tucano.github.io/projects/incrediblemachine/</link>
       <pubDate>Fri, 24 Feb 2012 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/projects/incrediblemachine/</guid>
       <description>The Incredible Machine was a Rube Goldberg machine with a Lego&amp;amp;trade; mindstorm elevator</description>
     </item>
-    
     <item>
       <title>Fancygene</title>
       <link>https://tucano.github.io/papers/fancygene/</link>
       <pubDate>Tue, 01 Sep 2009 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/papers/fancygene/</guid>
       <description>Fancygene paper</description>
     </item>
-    
     <item>
       <title>Low duplicability and network fragility of cancer genes</title>
       <link>https://tucano.github.io/papers/networks/</link>
       <pubDate>Sun, 24 Aug 2008 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/papers/networks/</guid>
       <description>PhD Research final paper</description>
     </item>
-    
     <item>
       <title>Splicy</title>
       <link>https://tucano.github.io/papers/splicy/</link>
       <pubDate>Thu, 08 Mar 2007 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/papers/splicy/</guid>
       <description>A web-based tool for the prediction of possible alternative splicing event</description>
     </item>
-    
     <item>
       <title>Nemafootprinter</title>
       <link>https://tucano.github.io/papers/nemafootprinter/</link>
       <pubDate>Thu, 01 Dec 2005 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/papers/nemafootprinter/</guid>
       <description>NemaFootPrinter: a web based software for the identification of conserved non-coding genome sequence regions between C. elegans and C. briggsae</description>
     </item>
-    
     <item>
       <title>Other pubblications (collaborations)</title>
       <link>https://tucano.github.io/papers/others/</link>
       <pubDate>Sat, 01 Jan 2005 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/papers/others/</guid>
       <description>Other publications - collaborations</description>
     </item>
-    
-    
-    <item>
-      <title>Rich Content</title>
-      <link>https://tucano.github.io/docs/rich-content/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      
-      <guid>https://tucano.github.io/docs/rich-content/</guid>
-      <description>A brief description of Hugo Shortcodes</description>
-    </item>
-    
   </channel>
 </rss>

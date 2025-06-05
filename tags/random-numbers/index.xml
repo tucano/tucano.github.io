@@ -5,19 +5,20 @@
     <link>https://tucano.github.io/tags/random-numbers/</link>
     <description>Recent content in Random Numbers on Tucano Profile Page</description>
     <image>
+      <title>Tucano Profile Page</title>
       <url>https://tucano.github.io/img</url>
       <link>https://tucano.github.io/img</link>
     </image>
-    <generator>Hugo -- gohugo.io</generator>
-    <lastBuildDate>Tue, 17 Apr 2012 00:00:00 +0000</lastBuildDate><atom:link href="https://tucano.github.io/tags/random-numbers/index.xml" rel="self" type="application/rss+xml" />
+    <generator>Hugo -- 0.147.5</generator>
+    <language>en</language>
+    <lastBuildDate>Tue, 17 Apr 2012 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://tucano.github.io/tags/random-numbers/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>MTRandom</title>
       <link>https://tucano.github.io/projects/mtrandom/</link>
       <pubDate>Tue, 17 Apr 2012 00:00:00 +0000</pubDate>
-      
       <guid>https://tucano.github.io/projects/mtrandom/</guid>
       <description>An alternative Random library for Unity3d designed to generate uniform Pseudo-Random deviates</description>
     </item>
-    
   </channel>
 </rss>
