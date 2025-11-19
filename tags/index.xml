@@ -11,6 +11,7 @@
     </image>
     <generator>Hugo -- 0.152.2</generator>
     <language>en</language>
+    <copyright>Davide Rambaldi</copyright>
     <lastBuildDate>Sun, 16 Nov 2025 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://tucano.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -35,45 +36,17 @@
       <description></description>
     </item>
     <item>
-      <title>Privacy</title>
-      <link>https://tucano.github.io/tags/privacy/</link>
-      <pubDate>Tue, 22 Nov 2022 00:00:00 +0000</pubDate>
-      <guid>https://tucano.github.io/tags/privacy/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Shortcodes</title>
-      <link>https://tucano.github.io/tags/shortcodes/</link>
-      <pubDate>Tue, 22 Nov 2022 00:00:00 +0000</pubDate>
-      <guid>https://tucano.github.io/tags/shortcodes/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Papermod</title>
-      <link>https://tucano.github.io/tags/papermod/</link>
-      <pubDate>Mon, 21 Nov 2022 10:29:43 +0100</pubDate>
-      <guid>https://tucano.github.io/tags/papermod/</guid>
+      <title>About</title>
+      <link>https://tucano.github.io/tags/about/</link>
+      <pubDate>Fri, 18 Nov 2022 12:09:53 +0100</pubDate>
+      <guid>https://tucano.github.io/tags/about/</guid>
       <description></description>
     </item>
     <item>
       <title>Docs</title>
       <link>https://tucano.github.io/tags/docs/</link>
-      <pubDate>Fri, 18 Nov 2022 15:23:18 +0100</pubDate>
-      <guid>https://tucano.github.io/tags/docs/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>Markdown</title>
-      <link>https://tucano.github.io/tags/markdown/</link>
-      <pubDate>Fri, 18 Nov 2022 15:23:18 +0100</pubDate>
-      <guid>https://tucano.github.io/tags/markdown/</guid>
-      <description></description>
-    </item>
-    <item>
-      <title>About</title>
-      <link>https://tucano.github.io/tags/about/</link>
       <pubDate>Fri, 18 Nov 2022 12:09:53 +0100</pubDate>
-      <guid>https://tucano.github.io/tags/about/</guid>
+      <guid>https://tucano.github.io/tags/docs/</guid>
       <description></description>
     </item>
     <item>

@@ -11,7 +11,8 @@
     </image>
     <generator>Hugo -- 0.152.2</generator>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Nov 2022 15:23:18 +0100</lastBuildDate>
+    <copyright>Davide Rambaldi</copyright>
+    <lastBuildDate>Fri, 18 Nov 2022 12:09:53 +0100</lastBuildDate>
     <atom:link href="https://tucano.github.io/tags/docs/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>About Me</title>
@@ -19,27 +20,6 @@
       <pubDate>Fri, 18 Nov 2022 12:09:53 +0100</pubDate>
       <guid>https://tucano.github.io/docs/about/</guid>
       <description>Davide Tucano Rambaldi</description>
-    </item>
-    <item>
-      <title>Asciiart Support</title>
-      <link>https://tucano.github.io/docs/asciiart-support/</link>
-      <pubDate>Fri, 18 Nov 2022 15:23:18 +0100</pubDate>
-      <guid>https://tucano.github.io/docs/asciiart-support/</guid>
-      <description>Test Asciiart aupport</description>
-    </item>
-    <item>
-      <title>Svg Support</title>
-      <link>https://tucano.github.io/docs/svg-support/</link>
-      <pubDate>Fri, 18 Nov 2022 15:04:00 +0100</pubDate>
-      <guid>https://tucano.github.io/docs/svg-support/</guid>
-      <description>html inline with svg</description>
-    </item>
-    <item>
-      <title>Markdown syntax</title>
-      <link>https://tucano.github.io/docs/markdown-syntax/</link>
-      <pubDate>Fri, 18 Nov 2022 12:09:53 +0100</pubDate>
-      <guid>https://tucano.github.io/docs/markdown-syntax/</guid>
-      <description>sample of basic Markdown syntax</description>
     </item>
   </channel>
 </rss>
