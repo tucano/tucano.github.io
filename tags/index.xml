@@ -9,10 +9,31 @@
       <url>https://tucano.github.io/img</url>
       <link>https://tucano.github.io/img</link>
     </image>
-    <generator>Hugo -- 0.147.5</generator>
+    <generator>Hugo -- 0.152.2</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Nov 2022 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 16 Nov 2025 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://tucano.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Blender</title>
+      <link>https://tucano.github.io/tags/blender/</link>
+      <pubDate>Sun, 16 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://tucano.github.io/tags/blender/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Molecular Nodes</title>
+      <link>https://tucano.github.io/tags/molecular-nodes/</link>
+      <pubDate>Sun, 16 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://tucano.github.io/tags/molecular-nodes/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Tutorial</title>
+      <link>https://tucano.github.io/tags/tutorial/</link>
+      <pubDate>Sun, 16 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://tucano.github.io/tags/tutorial/</guid>
+      <description></description>
+    </item>
     <item>
       <title>Privacy</title>
       <link>https://tucano.github.io/tags/privacy/</link>

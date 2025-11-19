@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Blender on Tucano Profile Page</title>
+    <link>https://tucano.github.io/tags/blender/</link>
+    <description>Recent content in Blender on Tucano Profile Page</description>
+    <image>
+      <title>Tucano Profile Page</title>
+      <url>https://tucano.github.io/img</url>
+      <link>https://tucano.github.io/img</link>
+    </image>
+    <generator>Hugo -- 0.152.2</generator>
+    <language>en</language>
+    <lastBuildDate>Sun, 16 Nov 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://tucano.github.io/tags/blender/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Blender4science</title>
+      <link>https://tucano.github.io/projects/blender4science/</link>
+      <pubDate>Sun, 16 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://tucano.github.io/projects/blender4science/</guid>
+      <description>tutorials and workflows that can be useful for the production of scientific video and images.</description>
+    </item>
+  </channel>
+</rss>

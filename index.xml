@@ -9,9 +9,9 @@
       <url>https://tucano.github.io/img</url>
       <link>https://tucano.github.io/img</link>
     </image>
-    <generator>Hugo -- 0.147.5</generator>
+    <generator>Hugo -- 0.152.2</generator>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Nov 2022 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 16 Nov 2025 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://tucano.github.io/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Variables | Front Matter</title>
@@ -26,6 +26,13 @@
       <pubDate>Fri, 18 Nov 2022 12:09:53 +0100</pubDate>
       <guid>https://tucano.github.io/docs/about/</guid>
       <description>Davide Tucano Rambaldi</description>
+    </item>
+    <item>
+      <title>Blender4science</title>
+      <link>https://tucano.github.io/projects/blender4science/</link>
+      <pubDate>Sun, 16 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>https://tucano.github.io/projects/blender4science/</guid>
+      <description>tutorials and workflows that can be useful for the production of scientific video and images.</description>
     </item>
     <item>
       <title>Rich Content</title>
