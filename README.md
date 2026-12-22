@@ -1,19 +1,27 @@
 # Tucano personal website
 
-[tucano.github.io](https://tucano.github.io/)
+Hugo source for [tucano.github.io](https://tucano.github.io/), a portfolio of projects, papers, and documentation.
 
 ## Local development
 
-Use Hugo 0.169.0, the version pinned in CI.
+Use Hugo 0.169.0, the version pinned in CI. Start a local preview with `hugo server` and open [localhost:1313](http://localhost:1313/).
+
+Run the same production build as CI with warnings treated as errors.
 
 ```sh
-hugo server
+hugo --panicOnWarning --printI18nWarnings --printPathWarnings
 ```
 
-Build the production site into `dist/` with `hugo`. The output is ignored by Git.
+Hugo writes the generated site to `dist/`, which Git ignores.
 
 PaperMod is included under `themes/PaperMod` from [upstream commit `2ede2cd`](https://github.com/adityatelange/hugo-PaperMod/tree/2ede2cdb9cdbfffdf2419a40d238bc80dd87c227).
 
+## Content, search, and filters
+
+- Add projects under `content/projects/`, papers under `content/papers/`, and documentation under `content/docs/`.
+- **Search** matches titles, tags, descriptions, and page text across published entries in those sections. Hugo generates the search index at `dist/index.json`. Set `searchHidden: true` in a page’s front matter to exclude it from search.
+- **Projects** shows all projects on one page. Its filter options come from project `tags` in front matter. The selected tag is shareable, for example `/projects/?tag=art`.
+
 ## GitHub Pages
 
-In [Settings → Pages](https://github.com/tucano/tucano.github.io/settings/pages), set **Build and deployment → Source** to **GitHub Actions**. The workflow builds pull requests and publishes `dist/` on pushes to `main`. It can also be run manually from `main`.
+GitHub Pages uses **GitHub Actions** as its publishing source. The workflow builds pull requests targeting `main` and publishes `dist/` on pushes to `main`. You can also run the workflow manually from `main`. [Pages settings](https://github.com/tucano/tucano.github.io/settings/pages)
