@@ -33,4 +33,4 @@ cover:
 
 [Playgene](https://vimeo.com/45822527) was a Flash app able to convert DNA strings into music
 
-{{< vimeo 45822527 >}}
+{{< vimeo-preview id="45822527" title="PlayGene TP53" thumbnail="https://i.vimeocdn.com/video/318808255-9c4420d4228ff01ead5f8fdde659966d387d1dfa16491cd57cab28dc55c1cc6a-d_640?region=us" >}}

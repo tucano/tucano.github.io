@@ -11,7 +11,6 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: false
-canonicalURL: "https://tucano.github.io/docs/svg_support"
 disableHLJS: true # to disable highlightjs
 disableShare: false
 hideSummary: false

@@ -35,4 +35,4 @@ A mechanism designed in a deliberately complex way to do simple or awesome tasks
 Loosely based on the cartoons by Rube Goldberg, who used his engineering skills to create machines of this kind in many of his works.
 In this case, Analog and Digital combine to give this "machine" the astonishing feature of Perpetual Motion!!
 
-{{< vimeo 37407148 >}}
+{{< vimeo-preview id="37407148" title="The Incredible Machine" thumbnail="cover.png" >}}

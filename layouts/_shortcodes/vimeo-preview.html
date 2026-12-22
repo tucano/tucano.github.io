@@ -1,0 +1,9 @@
+{{- $title := .Get "title" -}}
+<p class="vimeo-preview">
+  <a href="https://vimeo.com/{{ .Get "id" }}" target="_blank" rel="noopener">
+    {{- with .Get "thumbnail" }}
+    <img src="{{ . }}" alt="" loading="lazy">
+    {{- end }}
+    <span>Watch {{ $title }} on Vimeo</span>
+  </a>
+</p>

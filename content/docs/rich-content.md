@@ -20,6 +20,6 @@ Hugo ships with several [Built-in Shortcodes](https://gohugo.io/content-manageme
 
 ---
 
-## Vimeo Simple Shortcode
+## Vimeo preview shortcode {#vimeo-simple-shortcode}
 
-{{< vimeo_simple 48912912 >}}
+{{< vimeo-preview id="48912912" title="Sing Jan Swing - Kinetic Type" thumbnail="https://i.vimeocdn.com/video/337401969-979f0cc9f55fdf305fb8984e90d92639ec9d7ecc4c9dfbc6536e28edb43784ce-d_640?region=us" >}}

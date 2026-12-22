@@ -11,7 +11,6 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: false
-canonicalURL: "https://tucano.github.io/projects/Blender4science"
 hideSummary: false
 searchHidden: true
 ShowReadingTime: false
@@ -20,13 +19,6 @@ ShowPostNavLinks: true
 ShowWordCount: false
 ShowRssButtonInSectionTermList: true
 UseHugoToc: true
-
-cover:
-  image: "cover.png"
-  alt: "<alt text>"
-  caption: "<text>"
-  relative: true # To use relative path for cover image, used in hugo Page-bundles
-  hidden: false
 ---
 
 # BLENDER FOR SCIENCE

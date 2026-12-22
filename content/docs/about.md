@@ -25,7 +25,7 @@ UseHugoToc: false
 cover:
   image: "/img/cover.png"
   alt: "Tucano logo"
-  relative: true     # To use relative path for cover image, used in hugo Page-bundles
+  relative: false
   hidden: false
 ---
 

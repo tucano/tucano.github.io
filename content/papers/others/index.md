@@ -11,7 +11,6 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: false
-canonicalURL: "https://tucano.github.io/papers/Others"
 hideSummary: false
 searchHidden: true
 ShowReadingTime: false

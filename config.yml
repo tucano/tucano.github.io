@@ -16,12 +16,6 @@ markup:
     renderer:
       unsafe: true
 
-# privacy settings
-privacy:
-  vimeo:
-    disabled: false
-    simple: true
-
 # build outputs
 outputs:
   home:
@@ -64,7 +58,7 @@ params:
   disableThemeToggle: false # theme toggle light/dark
 
   # paths
-  images: ["img"] # path to images
+  images: ["img/cover.png"]
 
   # template default options
   ShowReadingTime: false

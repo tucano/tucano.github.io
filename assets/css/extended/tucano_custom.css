@@ -6,3 +6,8 @@
 	line-height: 1;
 	text-align: center;
 }
+
+.post-content .vimeo-preview img {
+	max-width: min(100%, 640px);
+	margin: 0 0 0.5rem;
+}
