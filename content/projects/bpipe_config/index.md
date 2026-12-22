@@ -13,7 +13,6 @@ hidemeta: false
 comments: false
 canonicalURL: "https://tucano.github.io/projects/bpipe_config"
 hideSummary: false
-searchHidden: true
 ShowReadingTime: false
 ShowBreadCrumbs: true
 ShowPostNavLinks: true

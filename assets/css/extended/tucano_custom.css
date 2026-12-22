@@ -11,3 +11,28 @@
 	max-width: min(100%, 640px);
 	margin: 0 0 0.5rem;
 }
+
+.project-filter {
+	margin-bottom: var(--gap);
+}
+
+.project-filter select {
+	max-width: 100%;
+	margin-inline-start: 0.5rem;
+	padding: 0.35rem 0.5rem;
+	border: 1px solid var(--tertiary);
+	border-radius: var(--radius);
+	background: var(--entry);
+	color: var(--primary);
+}
+
+.project-filter select:focus-visible {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+}
+
+#project-filter-status {
+	margin-top: 0.5rem;
+	color: var(--secondary);
+	font-size: 0.875rem;
+}

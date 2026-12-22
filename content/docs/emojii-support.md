@@ -17,7 +17,6 @@ canonicalURL: "https://tucano.github.io/to/page"
 disableShare: false
 disableHLJS: false
 hideSummary: false
-searchHidden: true
 ShowReadingTime: false
 ShowBreadCrumbs: true
 ShowPostNavLinks: true

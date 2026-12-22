@@ -45,14 +45,22 @@
 {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true"  }}
 {{- end }}
 
-{{- $paginator := .Paginate $pages }}
+{{- $filterByTag := and .IsSection .Params.filterByTag }}
+{{- $entries := $pages }}
+{{- $paginator := false }}
+{{- if $filterByTag }}
+  {{- partial "project-filters.html" $pages }}
+{{- else }}
+  {{- $paginator = .Paginate $pages }}
+  {{- $entries = $paginator.Pages }}
+{{- end }}
 
 {{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}
 {{- partial "home_info.html" . }}
 {{- end }}
 
 {{- $term := .Data.Term }}
-{{- range $index, $page := $paginator.Pages }}
+{{- range $index, $page := $entries }}
 
 {{- $class := "post-entry" }}
 
@@ -63,7 +71,13 @@
 {{- $class = "post-entry tag-entry" }}
 {{- end }}
 
-<article class="{{ $class }}">
+{{- $tagSlugs := slice }}
+{{- if $filterByTag }}
+  {{- range .GetTerms "tags" }}
+    {{- $tagSlugs = $tagSlugs | append (path.Base .RelPermalink) }}
+  {{- end }}
+{{- end }}
+<article class="{{ $class }}"{{ if $filterByTag }} data-project-tags="{{ delimit $tagSlugs " " }}"{{ end }}>
   {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden "isFirst" (eq $index 0)) }}
   <header class="entry-header">
@@ -93,7 +107,7 @@
 </article>
 {{- end }}
 
-{{- if gt $paginator.TotalPages 1 }}
+{{- if and $paginator (gt $paginator.TotalPages 1) }}
 <footer class="page-footer">
   <nav class="pagination">
     {{- if $paginator.HasPrev }}

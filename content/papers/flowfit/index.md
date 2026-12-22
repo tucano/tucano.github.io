@@ -13,7 +13,6 @@ hidemeta: false
 comments: false
 canonicalURL: "https://tucano.github.io/papers/flowfit"
 hideSummary: false
-searchHidden: true
 ShowReadingTime: false
 ShowBreadCrumbs: true
 ShowPostNavLinks: true

@@ -12,7 +12,6 @@ draft: false
 hidemeta: false
 comments: false
 hideSummary: false
-searchHidden: true
 ShowReadingTime: false
 ShowBreadCrumbs: true
 ShowPostNavLinks: true

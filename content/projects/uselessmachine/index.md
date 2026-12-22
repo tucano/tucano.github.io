@@ -20,7 +20,6 @@ hidemeta: false
 comments: false
 canonicalURL: "https://tucano.github.io/projects/uselessmachine"
 hideSummary: false
-searchHidden: true
 ShowReadingTime: false
 ShowBreadCrumbs: true
 ShowPostNavLinks: true

@@ -14,7 +14,6 @@ canonicalURL: "https://tucano.github.io/docs/asciiart-support"
 disableShare: false
 disableHLJS: false
 hideSummary: false
-searchHidden: true
 ShowReadingTime: false
 ShowBreadCrumbs: true
 ShowPostNavLinks: true

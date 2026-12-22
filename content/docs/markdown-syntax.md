@@ -14,7 +14,6 @@ canonicalURL: "https://tucano.github.io/docs/markdown-syntax"
 disableShare: false
 disableHLJS: false
 hideSummary: false
-searchHidden: true
 ShowReadingTime: false
 ShowBreadCrumbs: false
 ShowPostNavLinks: true

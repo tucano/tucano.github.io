@@ -1,0 +1,15 @@
+<div class="project-filter" hidden>
+  <label for="project-tag">Filter by tag</label>
+  <select id="project-tag">
+    <option value="">All projects</option>
+    {{- range site.Taxonomies.tags.Alphabetical }}
+      {{- if intersect .Pages $ }}
+    <option value="{{ path.Base .Page.RelPermalink }}">{{ .Page.LinkTitle }}</option>
+      {{- end }}
+    {{- end }}
+  </select>
+  <p role="status" id="project-filter-status"></p>
+</div>
+{{- with resources.Get "js/project-filters.js" | minify }}
+<script defer src="{{ .RelPermalink }}"></script>
+{{- end }}

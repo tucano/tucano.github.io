@@ -41,6 +41,10 @@ params:
     - papers
     - projects
 
+  search:
+    fields: [title, tags, description, content]
+    limit: 0
+
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
 
   # custom footer
@@ -148,6 +152,10 @@ menu:
       name: tags
       url: /tags/
       weight: 60
+    - identifier: search
+      name: search
+      pageRef: /search
+      weight: 70
 # Using Hugo's Syntax highlighter "chroma"
 # Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
 
