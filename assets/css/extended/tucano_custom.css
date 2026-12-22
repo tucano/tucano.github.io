@@ -1,0 +1,8 @@
+.asciiart {
+	margin: auto;
+	font-family: monospace;
+	white-space: pre;
+	font-size: 1vw;
+	line-height: 1;
+	text-align: center;
+}

@@ -1,0 +1,159 @@
+# TUCANO HOMEPAGE
+baseURL: "https://tucano.github.io/"
+publishDir: dist
+title: Tucano Profile Page # site Title
+pagination:
+  pagerSize: 5 # pagination for lists
+theme: PaperMod # theme: PaperMod
+
+# enable cool features
+enableInlineShortcodes: true
+enableEmoji: true
+
+# html markup settings
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+# privacy settings
+privacy:
+  vimeo:
+    disabled: false
+    simple: true
+
+# build outputs
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+enableRobotsTXT: true # enable robots.txt
+buildDrafts: false # don't build draft page
+buildFuture: false # don't build future page
+buildExpired: false # don't build expired page
+
+# minify active
+minify:
+  disableXML: true # don't minify XML
+  minifyOutput: true # minify output
+
+# SITE PARAMS
+params:
+  mainSections:
+    - blog
+    - docs
+    - papers
+    - projects
+
+  env: production # to enable google analytics, opengraph, twitter-cards and schema.
+
+  # custom footer
+  hideFooter: true
+
+  # meta keywords
+  keywords:
+    [Blog, Portfolio, Software, Bioinformatics, Unity3D, Groovy, PaperMod]
+
+  # theme options
+  DateFormat: "January 2, 2006" # default time format
+  author: Tucano # meta and template author
+  description: "Tucano profile page" # meta and template description
+  defaultTheme: auto # theme mode [auto, dark, light]
+  disableThemeToggle: false # theme toggle light/dark
+
+  # paths
+  images: ["img"] # path to images
+
+  # template default options
+  ShowReadingTime: false
+  ShowShareButtons: false
+  ShowPostNavLinks: false
+  ShowBreadCrumbs: false
+  ShowCodeCopyButtons: false
+  ShowWordCount: false
+  ShowRssButtonInSectionTermList: false
+  UseHugoToc: false
+  disableSpecial1stPost: true
+  disableScrollToTop: false
+
+  # hide comments, meta, summary and toc by default
+  comments: false
+  hidemeta: true
+  hideSummary: true
+  showtoc: false
+  tocopen: false
+
+  # site root link on the left with icon
+  label:
+    text: "Tucano"
+    icon: "/img/logoTitle.png"
+    iconHeight: 40
+
+  assets:
+    # to disable highlight.js
+    # disableHLJS: true
+
+    disableFingerprinting: true # css fingerprinting is disabled
+
+    # favicons
+    favicon: "/img/favicon/favicon.ico"
+    favicon16x16: "/img/favicon/favicon-16x16.png"
+    favicon32x32: "/img/favicon/favicon-32x32.png"
+    apple_touch_icon: "/img/favicon/apple-touch-icon.png"
+    safari_pinned_tab: "/img/favicon/safari-pinned-tab.svg"
+
+  # profileMode params
+  profileMode:
+    enabled: true
+    title: "Tucano"
+    subtitle: "Davide Rambaldi"
+    imageUrl: "/img/logo.png"
+    imageWidth: 250
+    imageHeight: 250
+    imageTitle: "tucano logo"
+    buttons:
+      - name: About
+        url: docs/about
+      - name: Projects
+        url: projects
+      - name: Papers
+        url: papers
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/tucano"
+    - name: linkedin
+      url: "https://www.linkedin.com/in/daviderambaldi/"
+
+  cover:
+    hidden: true # hide everywhere but not in structured data
+    hiddenInList: true # hide on list pages and home
+    hiddenInSingle: true # hide on single page
+
+menu:
+  main:
+    - identifier: docs
+      name: docs
+      url: /docs/
+      weight: 20
+    - identifier: projects
+      name: projects
+      url: /projects/
+      weight: 30
+    - identifier: papers
+      name: papers
+      url: /papers/
+      weight: 40
+    - identifier: archives
+      name: archives
+      url: /archives/
+      weight: 50
+    - identifier: tags
+      name: tags
+      url: /tags/
+      weight: 60
+# Using Hugo's Syntax highlighter "chroma"
+# Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
+

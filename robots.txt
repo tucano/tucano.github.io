@@ -1,3 +1,0 @@
-User-agent: *
-Disallow:
-Sitemap: https://tucano.github.io/sitemap.xml
