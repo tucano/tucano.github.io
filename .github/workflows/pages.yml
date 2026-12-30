@@ -5,6 +5,8 @@ on:
     branches: [main]
   push:
     branches: [main]
+  schedule:
+    - cron: '17 5 * * *'
   workflow_dispatch:
 
 permissions:
@@ -17,6 +19,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      snapshot: ${{ steps.orcid.outputs.snapshot }}
+      filename: ${{ steps.orcid.outputs.filename }}
     steps:
       - name: Check out source
         uses: actions/checkout@v6
@@ -35,13 +40,54 @@ jobs:
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
 
       - name: Build site
+        env:
+          HUGO_EXPORT_ORCID: '1'
         run: hugo --panicOnWarning --printI18nWarnings --printPathWarnings
+
+      - name: Collect fresh ORCID data
+        id: orcid
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          shopt -s nullglob
+          files=(dist/orcid/*.json)
+          if [[ ${#files[@]} == 1 ]]; then
+            snapshot=$(jq -ace . "${files[0]}")
+            echo "filename=${files[0]##*/}" >> "$GITHUB_OUTPUT"
+            printf 'snapshot=%s\n' "$snapshot" >> "$GITHUB_OUTPUT"
+            mv "${files[0]}" "$RUNNER_TEMP/"
+          else
+            echo "::warning::No fresh ORCID export. Keeping the last snapshot."
+          fi
 
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  sync-orcid:
+    needs: build
+    if: needs.build.outputs.snapshot != '' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Commit changed publications
+        env:
+          SNAPSHOT: ${{ needs.build.outputs.snapshot }}
+          FILENAME: ${{ needs.build.outputs.filename }}
+        run: |
+          [[ "$FILENAME" =~ ^[0-9X-]+\.json$ ]]
+          mkdir "$RUNNER_TEMP/orcid"
+          printf '%s\n' "$SNAPSHOT" > "$RUNNER_TEMP/orcid/$FILENAME"
+          scripts/update-orcid.sh "$RUNNER_TEMP"
+          git add -- "data/orcid/$FILENAME"
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh ORCID publications"
+          git push origin HEAD:main
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

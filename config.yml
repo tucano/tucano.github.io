@@ -1,115 +1,69 @@
-# TUCANO HOMEPAGE
-baseURL: "https://tucano.github.io/"
+baseURL: https://tucano.github.io/
+title: Tucano Profile Page
+theme: PaperMod
 publishDir: dist
-title: Tucano Profile Page # site Title
+enableRobotsTXT: true
+
+caches:
+  getresource:
+    maxAge: 24h
+
 pagination:
-  pagerSize: 5 # pagination for lists
-theme: PaperMod # theme: PaperMod
+  pagerSize: 5
+
+# Project filters use front matter directly, without public tag pages.
 taxonomies: {}
 cascade:
-  - build:
+  - target:
+      path: /archives
+    build:
       list: never
       render: never
-    target:
-      path: /archives
 
-# enable cool features
-enableInlineShortcodes: true
-enableEmoji: true
-
-# html markup settings
+# The About page embeds ASCII art in HTML.
 markup:
   goldmark:
     renderer:
       unsafe: true
 
-# build outputs
 outputs:
-  home:
-    - HTML
-    - RSS
-    - JSON
+  home: [HTML, RSS, JSON]
 
-enableRobotsTXT: true # enable robots.txt
-buildDrafts: false # don't build draft page
-buildFuture: false # don't build future page
-buildExpired: false # don't build expired page
-
-# minify active
 minify:
-  disableXML: true # don't minify XML
-  minifyOutput: true # minify output
+  minifyOutput: true
+  disableXML: true
 
-# SITE PARAMS
 params:
-  mainSections:
-    - blog
-    - docs
-    - papers
-    - projects
+  author: Tucano
+  description: Tucano profile page
+  keywords: [Blog, Portfolio, Software, Bioinformatics, Unity3D, Groovy, PaperMod]
+  images: [img/cover.png]
+  mainSections: [docs, papers, projects]
 
   search:
     fields: [title, tags, description, content]
     limit: 0
 
-  env: production # to enable google analytics, opengraph, twitter-cards and schema.
-
-  # custom footer
-  hideFooter: true
-
-  # meta keywords
-  keywords:
-    [Blog, Portfolio, Software, Bioinformatics, Unity3D, Groovy, PaperMod]
-
-  # theme options
-  DateFormat: "January 2, 2006" # default time format
-  author: Tucano # meta and template author
-  description: "Tucano profile page" # meta and template description
-  defaultTheme: auto # theme mode [auto, dark, light]
-  disableThemeToggle: false # theme toggle light/dark
-
-  # paths
-  images: ["img/cover.png"]
-
-  # template default options
-  ShowReadingTime: false
-  ShowShareButtons: false
-  ShowPostNavLinks: false
-  ShowBreadCrumbs: false
-  ShowCodeCopyButtons: false
-  ShowWordCount: false
-  ShowRssButtonInSectionTermList: false
-  UseHugoToc: false
-  disableSpecial1stPost: true
-  disableScrollToTop: false
-
-  # hide comments, meta, summary and toc by default
-  comments: false
-  hidemeta: true
+  hideFooter: true # Custom footer in layouts/_partials/extend_footer.html
+  hideMeta: true
   hideSummary: true
-  showtoc: false
-  tocopen: false
+  cover:
+    hiddenInList: true
+    hiddenInSingle: true
 
-  # site root link on the left with icon
   label:
-    text: "Tucano"
-    icon: "/img/logoTitle.png"
+    text: Tucano
+    icon: /img/logoTitle.png
     iconHeight: 40
 
   assets:
-    # to disable highlight.js
-    # disableHLJS: true
-
-    disableFingerprinting: true # css fingerprinting is disabled
-
-    # favicons
+    disableFingerprinting: true
     favicon: "/img/favicon/favicon.ico"
     favicon16x16: "/img/favicon/favicon-16x16.png"
     favicon32x32: "/img/favicon/favicon-32x32.png"
     apple_touch_icon: "/img/favicon/apple-touch-icon.png"
     safari_pinned_tab: "/img/favicon/safari-pinned-tab.svg"
 
-  # profileMode params
   profileMode:
     enabled: true
     title: "Tucano"
@@ -132,29 +86,17 @@ params:
     - name: linkedin
       url: "https://www.linkedin.com/in/daviderambaldi/"
 
-  cover:
-    hidden: true # hide everywhere but not in structured data
-    hiddenInList: true # hide on list pages and home
-    hiddenInSingle: true # hide on single page
-
 menu:
   main:
-    - identifier: docs
-      name: docs
+    - name: docs
       url: /docs/
       weight: 20
-    - identifier: projects
-      name: projects
+    - name: projects
       url: /projects/
       weight: 30
-    - identifier: papers
-      name: papers
+    - name: papers
       url: /papers/
       weight: 40
-    - identifier: search
-      name: search
+    - name: search
       pageRef: /search
       weight: 70
-# Using Hugo's Syntax highlighter "chroma"
-# Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
-

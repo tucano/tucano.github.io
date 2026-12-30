@@ -1,0 +1,32 @@
+{{- $works := slice -}}
+{{- $url := printf "https://pub.orcid.org/v3.0/%s/works" . -}}
+{{- $headers := dict "Accept" "application/json" -}}
+{{- with resources.GetRemote $url (dict "headers" $headers) -}}
+  {{- $record := .Content | transform.Unmarshal -}}
+  {{- range $record.group -}}
+    {{- with index . "work-summary" -}}
+      {{- $work := index . 0 -}}
+      {{- with $work.title.title.value -}}
+        {{- $title := . -}}
+        {{- $parts := slice -}}
+        {{- with index $work "publication-date" -}}
+          {{- $date := . -}}
+          {{- range slice "year" "month" "day" -}}
+            {{- with index $date . -}}
+              {{- $parts = $parts | append .value -}}
+            {{- else -}}
+              {{- break -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $journal := index $work "journal-title" | default dict -}}
+        {{- $link := $work.url | default dict -}}
+        {{- $works = $works | append (dict "title" $title "journal" $journal.value "url" $link.value "date" (delimit $parts "-")) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if ne (len $works) (len $record.group) -}}
+    {{- errorf "Incomplete ORCID response for %s" $url -}}
+  {{- end -}}
+{{- end -}}
+{{- return $works -}}

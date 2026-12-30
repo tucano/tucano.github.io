@@ -1,40 +1,32 @@
 {{- define "main" }}
+{{- $orcid := .Params.orcid }}
+{{- $works := partialCached "publications.html" $orcid $orcid }}
 <header class="page-header">
   {{- partial "breadcrumbs.html" . }}
   <h1>{{ .Title }}</h1>
+  <div class="post-description"><a href="https://orcid.org/{{ $orcid }}">View publications on ORCID</a></div>
 </header>
 
-{{- $orcid := .Params.orcid }}
-<div id="orcid-publications" data-orcid="{{ $orcid }}">
-  <p id="publications-status" class="post-content md-content" role="status" hidden></p>
-  <noscript>
-    <div class="post-content md-content">
-      <p>View the full publication list <a href="https://orcid.org/{{ $orcid }}">on ORCID</a>.</p>
-    </div>
-  </noscript>
-  <div id="publications-list"></div>
-  <template id="publication-card">
-    <article class="post-entry">
-      <header class="entry-header">
-        <h2 class="entry-hint-parent"></h2>
-      </header>
-      <div class="entry-content"><p></p></div>
-      <footer class="entry-footer"><time></time></footer>
-      <a class="entry-link" target="_blank" rel="noopener noreferrer"></a>
-    </article>
-  </template>
-  <div id="publications-fallback">
-    {{- range .RegularPages }}
-    <article class="post-entry">
-      <header class="entry-header">
-        <h2>{{ .Title }}</h2>
-      </header>
-      <a class="entry-link" aria-label="{{ .Title }}" href="{{ .RelPermalink }}"></a>
-    </article>
+{{- range $works }}
+<article class="post-entry" id="{{ .id }}">
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">{{ .title }}</h2>
+  </header>
+  {{- with .journal }}
+  <div class="entry-content"><p>{{ . }}</p></div>
+  {{- end }}
+  {{- with .date }}
+    {{- $label := . }}
+    {{- if eq (len .) 10 }}
+      {{- $label = time.Format ":date_long" . }}
+    {{- else if eq (len .) 7 }}
+      {{- $label = time.Format "January 2006" (printf "%s-01" .) }}
     {{- end }}
-  </div>
-</div>
-{{- with resources.Get "js/publications.js" | minify }}
-<script defer src="{{ .RelPermalink }}"></script>
+  <footer class="entry-footer"><time datetime="{{ . }}">{{ $label }}</time></footer>
+  {{- end }}
+  {{- if and .url (findRE "^https?://" .url) }}
+  <a class="entry-link" aria-label="{{ .title }}" href="{{ .url }}" target="_blank" rel="noopener noreferrer"></a>
+  {{- end }}
+</article>
 {{- end }}
 {{- end }}

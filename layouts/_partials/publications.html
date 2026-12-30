@@ -1,0 +1,20 @@
+{{- $orcid := . -}}
+{{- $works := index hugo.Data.orcid $orcid }}
+{{- if hugo.IsProduction }}
+  {{- $result := try (partial "orcid-works.html" $orcid) }}
+  {{- with $result.Value }}
+    {{- $works = . }}
+    {{- if eq (os.Getenv "HUGO_EXPORT_ORCID") "1" }}
+      {{- $snapshot := resources.FromString (printf "orcid/%s.json" $orcid) (jsonify $works) }}
+      {{- $snapshot.Publish }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+{{- $cards := slice -}}
+{{- range $works -}}
+  {{- $key := printf "%s|%s|%s" .title (.date | default "") (.url | default "") -}}
+  {{- $id := printf "paper-%s" (substr (crypto.SHA256 $key) 0 16) -}}
+  {{- $cards = $cards | append (merge . (dict "id" $id)) -}}
+{{- end -}}
+{{- return $cards -}}

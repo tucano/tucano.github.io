@@ -1,3 +1,8 @@
+.post-entry[id^="paper-"]:target {
+	scroll-margin-top: var(--gap);
+	outline: 2px solid var(--primary);
+}
+
 .asciiart {
 	margin: auto;
 	font-family: monospace;

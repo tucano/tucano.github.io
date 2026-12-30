@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Multimodal cfDNA Analysis Reveals Genomic Heterogeneity and Chromatin Accessibility Changes during Acquired Resistance to Anti-EGFR Therapy in Metastatic Colorectal Cancer",
+    "journal": "Clinical Cancer Research",
+    "url": "https://doi.org/10.1158/1078-0432.CCR-26-1889",
+    "date": "2026-12-17"
+  },
+  {
+    "title": "The BioMart community portal: an innovative alternative to large, centralized data repositories.",
+    "journal": "Nucleic acids research",
+    "url": "http://europepmc.org/abstract/med/25897122",
+    "date": "2015-04"
+  },
+  {
+    "title": "flowFit: a Bioconductor package to estimate proliferation in cell-tracking dye studies.",
+    "journal": "Bioinformatics (Oxford, England)",
+    "url": "http://europepmc.org/abstract/med/24681909",
+    "date": "2014-03"
+  },
+  {
+    "title": "FancyGene: dynamic visualization of gene structures and protein domain architectures on genomic loci.",
+    "journal": "Bioinformatics (Oxford, England)",
+    "url": "http://europepmc.org/abstract/med/19542150",
+    "date": "2009-06"
+  },
+  {
+    "title": "Low duplicability and network fragility of cancer genes.",
+    "journal": "Trends in genetics : TIG",
+    "url": "http://europepmc.org/abstract/med/18675489",
+    "date": "2008-07"
+  },
+  {
+    "title": "Family expansion and gene rearrangements contributed to the functional specialization of PRDM genes in vertebrates.",
+    "journal": "BMC evolutionary biology",
+    "url": "http://europepmc.org/abstract/med/17916234",
+    "date": "2007-10"
+  },
+  {
+    "title": "Splicy: a web-based tool for the prediction of possible alternative splicing events from Affymetrix probeset data.",
+    "journal": "BMC bioinformatics",
+    "url": "http://europepmc.org/abstract/med/17430561",
+    "date": "2007-03"
+  },
+  {
+    "title": "NemaFootPrinter: a web based software for the identification of conserved non-coding genome sequence regions between C. elegans and C. briggsae.",
+    "journal": "BMC bioinformatics",
+    "url": "http://europepmc.org/abstract/med/16351749",
+    "date": "2005-12"
+  }
+]
