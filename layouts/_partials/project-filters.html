@@ -2,10 +2,14 @@
   <label for="project-tag">Filter by tag</label>
   <select id="project-tag">
     <option value="">All projects</option>
-    {{- range site.Taxonomies.tags.Alphabetical }}
-      {{- if intersect .Pages $ }}
-    <option value="{{ path.Base .Page.RelPermalink }}">{{ .Page.LinkTitle }}</option>
+    {{- $tags := slice }}
+    {{- range . }}
+      {{- range .Params.tags }}
+        {{- $tags = $tags | append . }}
       {{- end }}
+    {{- end }}
+    {{- range sort (uniq $tags) }}
+    <option value="{{ . | urlize }}">{{ . }}</option>
     {{- end }}
   </select>
   <p role="status" id="project-filter-status"></p>

@@ -18,6 +18,11 @@
 	background: var(--theme);
 }
 
+/* PaperMod sets display: block on articles, overriding the browser's hidden rule. */
+[data-project-tags][hidden] {
+	display: none;
+}
+
 .project-filter {
 	margin-bottom: var(--gap);
 }

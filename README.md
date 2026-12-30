@@ -16,6 +16,8 @@ Hugo writes the generated site to `dist/`, which Git ignores.
 
 PaperMod is included under `themes/PaperMod` from [upstream commit `2ede2cd`](https://github.com/adityatelange/hugo-PaperMod/tree/2ede2cdb9cdbfffdf2419a40d238bc80dd87c227).
 
+Keep site customizations in the top-level `layouts/` and `assets/` directories. The Projects section uses `layouts/projects/section.html` for cards and `layouts/_partials/project-filters.html` for the tag selector. When updating PaperMod, check the section template against the new upstream `layouts/list.html` for relevant changes.
+
 ## Content, search, and filters
 
 - Add projects under `content/projects/`, papers under `content/papers/`, and documentation under `content/docs/`.
