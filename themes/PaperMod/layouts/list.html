@@ -79,8 +79,22 @@
 {{- end }}
 <article class="{{ $class }}"{{ if $filterByTag }} data-project-tags="{{ delimit $tagSlugs " " }}"{{ end }}>
   {{- if and $.IsSection (eq $.Section "projects") }}
-  <figure class="entry-cover">
-    <img src="{{ "img/project-placeholder.png" | relURL }}" width="720" height="240" alt="" decoding="async"{{ if $index }} loading="lazy"{{ end }}>
+  {{- $images := .Resources.ByType "image" }}
+  {{- $image := false }}
+  {{- $alt := "" }}
+  {{- with .Params.cover.image }}
+    {{- with $images.Get . }}
+      {{- $image = . }}
+      {{- $alt = $page.Params.cover.alt | default "" | plainify | htmlUnescape }}
+    {{- end }}
+  {{- end }}
+  {{- if not $image }}
+    {{- with $images }}{{- $image = index . 0 }}{{- end }}
+  {{- end }}
+  {{- $imageURL := "img/project-placeholder.png" | relURL }}
+  {{- with $image }}{{- $imageURL = .RelPermalink }}{{- end }}
+  <figure class="entry-cover project-card-cover">
+    <img src="{{ $imageURL }}" width="720" height="240" alt="{{ $alt }}" decoding="async"{{ if $index }} loading="lazy"{{ end }}>
   </figure>
   {{- else }}
   {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
