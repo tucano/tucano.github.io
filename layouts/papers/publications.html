@@ -1,0 +1,40 @@
+{{- define "main" }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+</header>
+
+{{- $orcid := .Params.orcid }}
+<div id="orcid-publications" data-orcid="{{ $orcid }}">
+  <p id="publications-status" class="post-content md-content" role="status" hidden></p>
+  <noscript>
+    <div class="post-content md-content">
+      <p>View the full publication list <a href="https://orcid.org/{{ $orcid }}">on ORCID</a>.</p>
+    </div>
+  </noscript>
+  <div id="publications-list"></div>
+  <template id="publication-card">
+    <article class="post-entry">
+      <header class="entry-header">
+        <h2 class="entry-hint-parent"></h2>
+      </header>
+      <div class="entry-content"><p></p></div>
+      <footer class="entry-footer"><time></time></footer>
+      <a class="entry-link" target="_blank" rel="noopener noreferrer"></a>
+    </article>
+  </template>
+  <div id="publications-fallback">
+    {{- range .RegularPages }}
+    <article class="post-entry">
+      <header class="entry-header">
+        <h2>{{ .Title }}</h2>
+      </header>
+      <a class="entry-link" aria-label="{{ .Title }}" href="{{ .RelPermalink }}"></a>
+    </article>
+    {{- end }}
+  </div>
+</div>
+{{- with resources.Get "js/publications.js" | minify }}
+<script defer src="{{ .RelPermalink }}"></script>
+{{- end }}
+{{- end }}

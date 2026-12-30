@@ -5,6 +5,13 @@ title: Tucano Profile Page # site Title
 pagination:
   pagerSize: 5 # pagination for lists
 theme: PaperMod # theme: PaperMod
+taxonomies: {}
+cascade:
+  - build:
+      list: never
+      render: never
+    target:
+      path: /archives
 
 # enable cool features
 enableInlineShortcodes: true
@@ -144,14 +151,6 @@ menu:
       name: papers
       url: /papers/
       weight: 40
-    - identifier: archives
-      name: archives
-      url: /archives/
-      weight: 50
-    - identifier: tags
-      name: tags
-      url: /tags/
-      weight: 60
     - identifier: search
       name: search
       pageRef: /search

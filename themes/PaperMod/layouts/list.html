@@ -78,8 +78,14 @@
   {{- end }}
 {{- end }}
 <article class="{{ $class }}"{{ if $filterByTag }} data-project-tags="{{ delimit $tagSlugs " " }}"{{ end }}>
+  {{- if and $.IsSection (eq $.Section "projects") }}
+  <figure class="entry-cover">
+    <img src="{{ "img/project-placeholder.png" | relURL }}" width="720" height="240" alt="" decoding="async"{{ if $index }} loading="lazy"{{ end }}>
+  </figure>
+  {{- else }}
   {{- $isHidden := (.Param "cover.hiddenInList") | default (.Param "cover.hidden") | default false }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" false "isHidden" $isHidden "isFirst" (eq $index 0)) }}
+  {{- end }}
   <header class="entry-header">
     <h2 class="entry-hint-parent">
       {{- .Title }}
