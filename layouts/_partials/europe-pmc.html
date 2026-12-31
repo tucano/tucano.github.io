@@ -1,0 +1,34 @@
+{{- /* Resolve a batch of journal articles by exact DOI. Only retain citation fields. */ -}}
+{{- $terms := slice -}}
+{{- range . -}}
+  {{- with .doi -}}
+    {{- if findRE "^[0-9]+[.][0-9]+/[-a-zA-Z0-9._/;():]+$" . -}}
+      {{- $terms = $terms | append (printf "DOI:\"%s\"" .) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $records := dict -}}
+{{- if $terms -}}
+  {{- $query := printf "SRC:MED AND (%s)" (delimit $terms " OR ") -}}
+  {{- $url := printf "https://www.ebi.ac.uk/europepmc/webservices/rest/search?%s" (querify "query" $query "format" "json" "resultType" "core" "pageSize" "100") -}}
+  {{- with resources.GetRemote $url -}}
+    {{- $response := .Content | transform.Unmarshal -}}
+    {{- range $response.resultList.result -}}
+      {{- $authors := slice -}}
+      {{- range .authorList.author -}}
+        {{- if and .lastName .firstName -}}
+          {{- $authors = $authors | append (printf "%s, %s" .lastName .firstName) -}}
+        {{- else if .fullName -}}
+          {{- $authors = $authors | append .fullName -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if and .doi $authors (eq (len $authors) (len .authorList.author)) -}}
+        {{- $citation := dict "authors" $authors "firstPublished" .firstPublicationDate
+            "source" (printf "https://europepmc.org/article/MED/%s" .id)
+            "pmid" .id "volume" .journalInfo.volume "issue" .journalInfo.issue "pages" .pageInfo -}}
+        {{- $records = merge $records (dict (lower .doi) $citation) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $records -}}

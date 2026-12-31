@@ -4,6 +4,15 @@
 {{- with resources.GetRemote $url (dict "headers" $headers) -}}
   {{- $record := .Content | transform.Unmarshal -}}
   {{- range $record.group -}}
+    {{- $ids := dict -}}
+    {{- with index . "external-ids" -}}
+      {{- range index . "external-id" -}}
+        {{- $kind := index . "external-id-type" -}}
+        {{- if and (eq (index . "external-id-relationship") "self") (in (slice "doi" "pmid" "pmc") $kind) -}}
+          {{- $ids = merge $ids (dict $kind (index . "external-id-value")) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
     {{- with index . "work-summary" -}}
       {{- $work := index . 0 -}}
       {{- with $work.title.title.value -}}
@@ -21,7 +30,11 @@
         {{- end -}}
         {{- $journal := index $work "journal-title" | default dict -}}
         {{- $link := $work.url | default dict -}}
-        {{- $works = $works | append (dict "title" $title "journal" $journal.value "url" $link.value "date" (delimit $parts "-")) -}}
+        {{- if and (not $ids.doi) (findRE "(?i)^https?://(dx[.])?doi[.]org/10[.]" ($link.value | default "")) -}}
+          {{- $ids = merge $ids (dict "doi" (replaceRE "(?i)^https?://(dx[.])?doi[.]org/" "" $link.value)) -}}
+        {{- end -}}
+        {{- $entry := dict "type" $work.type "putCode" (index $work "put-code") "title" $title "journal" $journal.value "url" $link.value "date" (delimit $parts "-") -}}
+        {{- $works = $works | append (merge $entry $ids) -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}

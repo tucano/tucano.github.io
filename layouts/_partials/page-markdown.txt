@@ -10,3 +10,6 @@
 {{ with .Params.video }}
 [Watch {{ .title }}]({{ .url }})
 {{ end }}
+{{ range partial "related-papers.html" . }}
+Related by topic ({{ .topic }}) — [{{ .title }}]({{ .url }})
+{{ end }}

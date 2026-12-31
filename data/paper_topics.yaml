@@ -1,0 +1,19 @@
+# Editorial topics, keyed by lowercase DOI. Projects are thematic links.
+"10.1158/1078-0432.ccr-26-1889":
+  topics: [Cancer genomics, Liquid biopsy]
+"10.1093/nar/gkv350":
+  topics: [Bioinformatics tools, Data integration]
+"10.1093/bioinformatics/btu127":
+  topics: [Bioinformatics tools, Cell proliferation]
+"10.1093/bioinformatics/btp381":
+  topics: [Scientific visualization, Bioinformatics tools]
+  project: /projects/blender4science
+"10.1016/j.tig.2008.06.003":
+  topics: [Cancer genomics, Molecular evolution]
+"10.1186/1471-2148-7-187":
+  topics: [Molecular evolution]
+"10.1186/1471-2105-8-s1-s17":
+  topics: [Bioinformatics tools, Alternative splicing]
+"10.1186/1471-2105-6-s4-s22":
+  topics: [DNA sequences, Bioinformatics tools, Molecular evolution]
+  project: /projects/playgene

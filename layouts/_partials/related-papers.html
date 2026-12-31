@@ -1,0 +1,4 @@
+{{- $url := (.OutputFormats.Get "html").Permalink -}}
+{{- $matches := where (partialCached "knowledge.html" .).projects "url" $url -}}
+{{- if $matches }}{{ return (index $matches 0).relatedPapers }}{{ end -}}
+{{- return slice -}}

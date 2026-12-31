@@ -51,6 +51,21 @@ for project in data["projects"]:
     if "video" in project:
         assert project["video"]["url"] in full
 papers = (root / "papers/index.md").read_text()
+collection = (root / "papers/publications.bib").read_text()
+search = {entry["permalink"]: entry for entry in json.loads((root / "index.json").read_text())}
+projects = {project["url"]: project for project in data["projects"]}
 for paper in data["publications"]:
     assert paper["permalink"] in papers and paper["permalink"] in full
+    bib = (root / urlsplit(paper["bibtex"]).path.lstrip("/")).read_text()
+    assert bib in collection and collection.count("{" + paper["id"] + ",") == 1
+    entry = search["/papers/#" + paper["id"]]
+    if doi := paper.get("doi"):
+        assert doi in entry["content"] and f"https://doi.org/{doi}" in papers
+        assert "doi = {" in bib
+    if citation := paper.get("citation"):
+        assert "author = {" in bib and citation["authors"][-1] in entry["content"]
+    if related := paper.get("relatedProject"):
+        project = projects[related["url"]]
+        assert any(p["url"] == paper["permalink"] for p in project["relatedPapers"])
+        assert related["url"] in papers
 print(f"Verified {len(data['projects'])} projects and {len(data['publications'])} publications.")

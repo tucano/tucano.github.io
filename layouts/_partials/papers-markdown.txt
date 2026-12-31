@@ -2,5 +2,7 @@
 
 [Source]({{ (.OutputFormats.Get "html").Permalink }}) · [ORCID](https://orcid.org/{{ .Params.orcid }})
 {{ range (partialCached "knowledge.html" .).publications }}
-- [{{ .title }}]({{ .permalink }}){{ with .journal }} — {{ . }}{{ end }}{{ with .date }} ({{ . }}){{ end }}{{ if findRE "^https?://" (.url | default "") }} · [{{ with .doi }}DOI {{ . }}{{ else }}Publication{{ end }}]({{ .url }}){{ end }}
-{{ end }}
+- [{{ .title }}]({{ .permalink }}){{ with .journal }} — {{ . }}{{ end }}{{ with .date }} ({{ . }}){{ end }}{{ with .doi }} · [DOI {{ . }}](https://doi.org/{{ . }}){{ else }}{{ if findRE "^https?://" (.url | default "") }} · [Publication]({{ .url }}){{ end }}{{ end }} · [BibTeX]({{ .bibtex }})
+{{ with .topics }}  Topics — {{ delimit . ", " }}
+{{ end }}{{ with .relatedProject }}  Related project ({{ .topic }}) — [{{ .title }}]({{ .url }})
+{{ end }}{{ end }}

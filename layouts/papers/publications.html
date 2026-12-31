@@ -1,33 +1,83 @@
 {{- define "main" }}
-{{- $orcid := .Params.orcid }}
-{{- $works := partialCached "publications.html" $orcid $orcid }}
+{{- $works := partialCached "publications.html" .Params.orcid .Params.orcid }}
+{{- $entries := slice }}
+{{- $topics := slice }}
+{{- range $works }}
+  {{- $topics = $topics | append .topics }}
+  {{- $bib := partial "bibtex.html" . }}
+  {{- $entries = $entries | append $bib }}
+  {{- $file := resources.FromString (printf "papers/%s.bib" .id) $bib }}
+  {{- $file.Publish }}
+{{- end }}
+{{- $all := resources.FromString "papers/publications.bib" (delimit $entries "\n") }}
 <header class="page-header">
   {{- partial "breadcrumbs.html" . }}
   <h1>{{ .Title }}</h1>
-  <div class="post-description"><a href="https://orcid.org/{{ $orcid }}">View publications on ORCID</a></div>
+  <div class="paper-links">
+    <a href="https://orcid.org/{{ .Params.orcid }}">View on ORCID ↗</a>
+    <a href="{{ $all.RelPermalink }}" download>Download all BibTeX</a>
+  </div>
 </header>
 
+<form id="paper-filters" hidden>
+  {{- $years := sort (uniq (where (apply $works "index" "." "year") "." "ne" "")) "value" "desc" }}
+  {{- $journals := sort (uniq (apply $works "index" "." "journal")) }}
+  {{- range slice (dict "label" "Year" "options" $years) (dict "label" "Journal" "options" $journals) (dict "label" "Topic" "options" (sort (uniq $topics))) }}
+    <label>{{ .label }}
+      <select name="{{ lower .label }}">
+        <option value="">All {{ lower .label }}s</option>
+        {{- range .options }}{{ with . }}
+        <option value="{{ . | urlize }}">{{ . }}</option>
+        {{- end }}{{ end }}
+      </select>
+    </label>
+  {{- end }}
+  <div><span role="status"></span><button type="reset">Clear filters</button></div>
+</form>
+
 {{- range $works }}
-<article class="post-entry" id="{{ .id }}">
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">{{ .title }}</h2>
-  </header>
-  {{- with .journal }}
-  <div class="entry-content"><p>{{ . }}</p></div>
-  {{- end }}
-  {{- with .date }}
-    {{- $label := . }}
-    {{- if eq (len .) 10 }}
-      {{- $label = time.Format ":date_long" . }}
-    {{- else if eq (len .) 7 }}
-      {{- $label = time.Format "January 2006" (printf "%s-01" .) }}
+<article class="post-entry paper" id="{{ .id }}" data-year="{{ .year }}"
+  data-journal="{{ .journal | default "" | urlize }}" data-topic="{{ delimit (apply .topics "urlize" ".") " " }}">
+  <div class="paper-meta">
+    {{- with .date }}
+      {{- $label := . }}
+      {{- if eq (len .) 10 }}
+        {{- $label = time.Format ":date_long" . }}
+      {{- else if eq (len .) 7 }}
+        {{- $label = time.Format "January 2006" (printf "%s-01" .) }}
+      {{- end }}
+      <time datetime="{{ . }}">{{ $label }}</time>
     {{- end }}
-  <footer class="entry-footer"><time datetime="{{ . }}">{{ $label }}</time></footer>
+    {{- with .journal }}<span>{{ . }}</span>{{ end }}
+  </div>
+  {{- $url := .url | default "" }}
+  {{- with .doi }}{{ $url = printf "https://doi.org/%s" . }}{{ end }}
+  <header class="entry-header">
+    <h2>{{ if findRE "^https?://" $url }}<a href="{{ $url }}" rel="noreferrer">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h2>
+  </header>
+  {{- with .citation }}
+    <details>
+      <summary>{{ index .authors 0 }}{{ if gt (len .authors) 1 }} et al. · {{ len .authors }} authors{{ end }}</summary>
+      <p>{{ delimit .authors " · " }}</p>
+      <a href="{{ .source }}" rel="noreferrer">Europe PMC{{ with .firstPublished }} · First published {{ . }}{{ end }} ↗</a>
+    </details>
   {{- end }}
-  {{- if and .url (findRE "^https?://" .url) }}
-  <a class="entry-link" aria-label="{{ .title }}" href="{{ .url }}" target="_blank" rel="noopener noreferrer"></a>
+  {{- with .topics }}<ul class="paper-topics">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+  {{- with .relatedProject }}
+    <p class="paper-project">Related project · <a href="{{ .url }}">{{ .title }}</a> ({{ .topic }})</p>
   {{- end }}
+  <footer class="paper-links">
+    {{- with .doi }}
+      <a href="https://doi.org/{{ . }}" rel="noreferrer">{{ . }}</a>
+      <button type="button" data-doi="{{ . }}" hidden>Copy DOI</button>
+    {{- end }}
+    <a href="{{ .bibtex }}" download aria-label="Download BibTeX for {{ .title }}">BibTeX ↓</a>
+    <span role="status"></span>
+  </footer>
 </article>
+{{- end }}
+{{- with resources.Get "js/papers.js" | minify | fingerprint }}
+<script defer integrity="{{ .Data.Integrity }}" src="{{ .RelPermalink }}"></script>
 {{- end }}
 {{ partial "markdown-actions.html" . }}
 {{- end }}

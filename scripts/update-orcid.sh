@@ -37,8 +37,10 @@ jq -e '
     (.title | type == "string" and test("\\S")) and
     (.date | type == "string") and
     (.journal == null or (.journal | type == "string")) and
+    (.doi == null or (.doi | type == "string" and test("^10[.][0-9]+/[^[:space:]]+$"))) and
+    (.citation == null or (.citation.authors | type == "array" and length > 0 and all(.[]; type == "string"))) and
     (.url == null or (.url | type == "string")))
-  then map({title, journal, url, date})
+  then map({title, journal, url, date, type, putCode, doi, pmid, pmc, citation} | with_entries(select(.value != null)))
   else error("Invalid ORCID snapshot") end
 ' "$file" > "$tmp"
 if ! cmp -s "$tmp" "$target"; then

@@ -7,6 +7,11 @@
 {{- $profile := dict "name" site.Params.author "alias" site.Params.label.text
     "url" ($about.OutputFormats.Get "html").Permalink "links" $links
     "bio" (strings.TrimSpace $about.RawContent) "orcid" $orcid -}}
+{{- $publications := slice -}}
+{{- range partialCached "publications.html" $papers.Params.orcid $papers.Params.orcid -}}
+  {{- $work := merge . (dict "source" $orcid "permalink" (printf "%s#%s" ($papers.OutputFormats.Get "html").Permalink .id)) -}}
+  {{- $publications = $publications | append $work -}}
+{{- end -}}
 {{- $projects := slice -}}
 {{- range (site.GetPage "/projects").RegularPagesRecursive -}}
   {{- $project := dict "title" .Title "description" .Description
@@ -15,14 +20,13 @@
       "content" (strings.TrimSpace .RawContent) "type" (.Params.schemaType | default "CreativeWork") -}}
   {{- with .Params.video }}{{ $project = merge $project (dict "video" .) }}{{ end -}}
   {{- with .Params.repository }}{{ $project = merge $project (dict "repository" .) }}{{ end -}}
-  {{- $projects = $projects | append $project -}}
-{{- end -}}
-{{- $publications := slice -}}
-{{- range partialCached "publications.html" $papers.Params.orcid $papers.Params.orcid -}}
-  {{- $work := merge . (dict "source" $orcid "permalink" (printf "%s#%s" ($papers.OutputFormats.Get "html").Permalink .id)) -}}
-  {{- if findRE "(?i)^https?://(dx[.])?doi[.]org/10[.]" (.url | default "") -}}
-    {{- $work = merge $work (dict "doi" (replaceRE "(?i)^https?://(dx[.])?doi[.]org/" "" .url)) -}}
+  {{- $related := slice -}}
+  {{- range $publications -}}
+    {{- if eq .relatedProject.url $project.url -}}
+      {{- $related = $related | append (dict "title" .title "url" .permalink "topic" .relatedProject.topic) -}}
+    {{- end -}}
   {{- end -}}
-  {{- $publications = $publications | append $work -}}
+  {{- $project = merge $project (dict "relatedPapers" $related) -}}
+  {{- $projects = $projects | append $project -}}
 {{- end -}}
 {{- return dict "profile" $profile "projects" $projects "publications" $publications -}}

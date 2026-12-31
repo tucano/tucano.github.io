@@ -1,0 +1,127 @@
+#paper-filters:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1.8fr;
+    gap: 12px;
+    margin-bottom: var(--gap);
+    font-size: 0.9rem;
+}
+
+#paper-filters label {
+    min-width: 0;
+    font-weight: 600;
+}
+
+#paper-filters select {
+    display: block;
+    margin-top: 4px;
+    width: 100%;
+    padding: 9px;
+    border: 1px solid var(--tertiary);
+    border-radius: var(--radius);
+    background-color: var(--entry);
+    color: var(--primary);
+    font: inherit;
+    font-weight: 400;
+}
+
+#paper-filters div {
+    display: flex;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--secondary);
+}
+
+#paper-filters button:disabled {
+    visibility: hidden;
+}
+
+.paper[hidden] {
+    display: none;
+}
+
+.paper, .paper-related {
+    overflow-wrap: anywhere;
+}
+
+.paper-meta, .paper-links, .paper-topics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    font-size: 0.875rem;
+}
+
+.paper-meta, .paper details {
+    color: var(--secondary);
+    margin-block: 0 10px;
+}
+
+.paper-meta time {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.paper .entry-header h2 {
+    font-size: 1.25rem;
+}
+
+.paper summary {
+    cursor: pointer;
+}
+
+.paper details, .paper-links, .paper-project, .paper-topics {
+    margin-top: 12px;
+    font-size: 0.9rem;
+}
+
+.paper details p {
+    margin-block: 8px;
+}
+
+.paper-topics {
+    list-style: none;
+    gap: 6px;
+}
+
+.paper-topics li {
+    font-size: 0.8rem;
+    padding: 3px 9px;
+    border-radius: var(--radius);
+    background: var(--code-bg);
+}
+
+.paper-links button, #paper-filters button {
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.paper-links a, .paper-links button, #paper-filters button,
+.paper-project a, .paper-related a, .paper details a, .paper h2 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.paper-related {
+    margin-block: var(--gap);
+    border-inline-start: 3px solid var(--tertiary);
+    padding-inline-start: 16px;
+    font-size: 1rem;
+}
+
+.paper-related strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--secondary);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+    #paper-filters:not([hidden]) {
+        grid-template-columns: 1fr 2fr;
+    }
+
+    #paper-filters label:last-of-type {
+        grid-column: 1 / -1;
+    }
+}

@@ -45,12 +45,14 @@
     {{- $base := .RelPermalink -}}
     {{- $orcid := .Params.orcid -}}
     {{- range partialCached "publications.html" $orcid $orcid -}}
+      {{- $terms := slice .date .url .doi (.pmid | default .citation.pmid) .pmc
+          (.relatedProject.title | default "") (delimit (.citation.authors | default slice) " ") -}}
       {{- $entry := dict
           "title" .title
           "permalink" (printf "%s#%s" $base .id)
-          "tags" (slice "ORCID" "papers" "publications")
+          "tags" (slice "ORCID" "papers" "publications" | append .topics)
           "description" (.journal | default "")
-          "content" (printf "%s %s" (.date | default "") (.url | default ""))
+          "content" (delimit $terms " ")
       -}}
       {{- $index = $index | append $entry -}}
     {{- end -}}

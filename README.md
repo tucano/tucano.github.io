@@ -28,7 +28,19 @@ Keep site customizations in the top-level `layouts/` and `assets/` directories. 
 
 Hugo renders the publication cards directly in `/papers/`. Production builds fetch public works for the ORCID iD in `content/papers/_index.md` and use the first summary in each ORCID group. Hugo caches the response for 24 hours. Run `hugo --ignoreCache` to refresh it immediately.
 
-Local previews and builds with an unavailable or empty ORCID response use `data/orcid/<id>.json`. Each publication has a search result linking to its card on `/papers/`. Search by title, journal, year, URL or the tag `ORCID`. Cards do not create individual RSS entries.
+Local previews and builds with an unavailable or empty ORCID response use `data/orcid/<id>.json`. Each publication has a search result linking to its card on `/papers/`. Search by title, journal, year, author, URL, topic, DOI, PMID, PMCID or the tag `ORCID`. Cards do not create individual RSS entries.
+
+Production also queries [Europe PMC](https://europepmc.org/RestfulWebService) by DOI
+in batches of 20 for authors, issue, volume, pages and first publication date.
+The ORCID date stays on the card. The expanded author list links to the Europe PMC
+record and its separate first publication date. A missing match uses the previous
+citation for the same DOI if available. A new unmatched work exports only known fields.
+
+Filter by year, journal and topic, e.g. `/papers/?year=2007&topic=alternative-splicing`.
+The site generates individual BibTeX files and `/papers/publications.bib`.
+For a new topic, add the lowercased DOI to `data/paper_topics.yaml`. The optional
+`project` path creates a two-way thematic link using the first topic as its label.
+These editorial links do not indicate that a project was used in the paper.
 
 The local `layouts/index.json` extends PaperMod's search index. Review it against the upstream template when updating PaperMod. Both the index and the Papers page use `layouts/_partials/publications.html` for publication data and anchor IDs.
 

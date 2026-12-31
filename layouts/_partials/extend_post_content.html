@@ -10,5 +10,11 @@
   </figure>
 {{- end }}
 {{- if and (in (slice "projects" "docs") .Section) (not .Params.searchHidden) }}
+  {{- range partial "related-papers.html" . }}
+  <aside class="paper-related">
+    <strong>Related paper · {{ .topic }}</strong>
+    <a href="{{ .url }}">{{ .title }}</a>
+  </aside>
+  {{- end }}
   {{ partial "markdown-actions.html" . }}
 {{- end }}
