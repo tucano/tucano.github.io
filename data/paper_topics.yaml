@@ -1,6 +1,7 @@
 # Editorial topics, keyed by lowercase DOI. Projects are thematic links.
 "10.1158/1078-0432.ccr-26-1889":
-  topics: [Cancer genomics, Liquid biopsy]
+  topics: [Fragmentomics, Cancer genomics, Liquid biopsy]
+  project: /projects/nf-fragmentomics
 "10.1093/nar/gkv350":
   topics: [Bioinformatics tools, Data integration]
 "10.1093/bioinformatics/btu127":
