@@ -91,8 +91,8 @@ params:
 
 menu:
   main:
-    - name: docs
-      url: /docs/
+    - name: about
+      url: /docs/about
       weight: 20
     - name: projects
       url: /projects/
