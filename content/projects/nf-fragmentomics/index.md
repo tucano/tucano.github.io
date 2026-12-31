@@ -1,6 +1,6 @@
 ---
 title: nf-fragmentomics
-date: 2026-12-17
+date: 2023-11-20
 description: "A Nextflow pipeline for profiling cell-free DNA fragmentation from sequencing data."
 summary: "A Nextflow pipeline that generates normalized cell-free DNA coverage profiles across selected genomic regions."
 schemaType: SoftwareSourceCode

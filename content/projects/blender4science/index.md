@@ -8,7 +8,7 @@ video:
   title: Blender for Science
   url: https://www.youtube.com/watch?v=LNLLu8SQlWc
 title: "Blender4science"
-date: 2025-11-16
+date: 2023-11-22
 description: "Blender tutorials and workflows for scientific images and videos."
 summary: ""
 author: ["Davide Rambaldi"]
