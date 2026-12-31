@@ -34,7 +34,7 @@ minify:
   disableXML: true
 
 params:
-  privacyEmail: "tucano-privacy.flying025@simplelogin.com" # Public forwarding alias, with LinkedIn as fallback.
+  privacyEmail: "tucano-privacy.flying025@simplelogin.com" # Public forwarding alias for privacy requests.
   llms:
     exclude: ["/search/", "/privacy/", "/archives/"]
   author: Davide Rambaldi

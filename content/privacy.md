@@ -23,7 +23,7 @@ This portfolio sets no analytics, advertising or profiling cookies. If you choos
 
 ## Search, publications and videos
 
-Search and project filtering run in your browser. Copy as Markdown writes the selected page to your clipboard only when requested. These features send no queries or page contents to AI providers. Publication metadata is retrieved from ORCID when the site is built. Video previews use local images. Following external links, including YouTube, Vimeo and LinkedIn, takes you to sites with their own privacy policies.
+Search and project filtering run in your browser. Copy as Markdown writes the selected page to your clipboard only when requested. These features send no queries or page contents to AI providers. Publication metadata is retrieved from ORCID when the site is built. Video previews use local images. Following external links, including YouTube and Vimeo, takes you to sites with their own privacy policies.
 
 ## Your rights
 

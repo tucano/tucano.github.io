@@ -43,7 +43,7 @@ GitHub Pages uses **GitHub Actions** as its publishing source. The workflow buil
 ## Privacy and media
 
 Set `params.privacyEmail` in `config.yml` to a **public** address for privacy requests.
-With an empty address the notice uses the LinkedIn profile from `socialIcons`.
+The build fails if the privacy contact address is empty.
 The site stores the visitor's theme choice locally. The PaperMod footer override
 omits menu position storage. Review it and the JSON-LD override when upgrading PaperMod.
 
