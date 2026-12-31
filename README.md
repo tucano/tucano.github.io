@@ -39,3 +39,51 @@ Pull the latest changes to get the snapshot locally. To refresh it immediately o
 ## GitHub Pages
 
 GitHub Pages uses **GitHub Actions** as its publishing source. The workflow builds pull requests targeting `main` and publishes `dist/` on pushes to `main`. You can also run the workflow manually from `main`. [Pages settings](https://github.com/tucano/tucano.github.io/settings/pages)
+
+## Privacy and media
+
+Set `params.privacyEmail` in `config.yml` to a **public** address for privacy requests.
+With an empty address the notice uses the LinkedIn profile from `socialIcons`.
+The site stores the visitor's theme choice locally. The PaperMod footer override
+omits menu position storage. Review it and the JSON-LD override when upgrading PaperMod.
+
+For project videos use a local cover image in the page bundle and a link in front matter:
+
+```yaml
+cover:
+  image: cover.png
+  relative: true
+video:
+  title: Project demo
+  url: https://vimeo.com/123456
+```
+
+Hugo generates responsive WebP previews. The browser only contacts the video host
+after following the link. Keep project bodies in plain Markdown with absolute links.
+
+## Machine-readable portfolio
+
+The [GetHugoThemes llms-txt module](https://github.com/gethugothemes/hugo-modules/tree/e96bf861b271/llms-txt)
+is pinned in go.mod and included under `_vendor`. Normal builds require no module
+download. If regenerating the vendor directory, retain the upstream MIT license.
+
+- `/llms.txt` indexes Markdown pages. Search and privacy are HTML-only.
+- `/llms-full.txt` combines docs, projects, video links and ORCID publications.
+- `/index.md` and section indexes link to the individual Markdown exports.
+- `/api/knowledge.json` combines `/api/profile.json`, `/api/projects.json` and
+  `/api/publications.json`. The latter uses the same ORCID records and IDs as Papers.
+- `searchHidden` controls the search index only. All published projects and docs
+  are public, including in the full export. Never put private data in front matter.
+
+Local templates override the default Markdown and full export to include attribution
+and dynamic publications. The copy button uses the browser Clipboard API on HTTPS
+or localhost. The Markdown link works without JavaScript.
+
+Use Hugo Extended 0.169.0 for parity with CI. Test in an empty output directory
+to avoid files from previous builds or a running preview:
+
+```sh
+out=$(mktemp -d)
+hugo --destination "$out" --panicOnWarning --printI18nWarnings --printPathWarnings
+python3 scripts/check-site.py "$out"
+```

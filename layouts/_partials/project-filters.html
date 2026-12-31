@@ -14,6 +14,6 @@
   </select>
   <p role="status" id="project-filter-status"></p>
 </div>
-{{- with resources.Get "js/project-filters.js" | minify }}
-<script defer src="{{ .RelPermalink }}"></script>
+{{- with resources.Get "js/project-filters.js" | minify | fingerprint }}
+<script defer integrity="{{ .Data.Integrity }}" src="{{ .RelPermalink }}"></script>
 {{- end }}

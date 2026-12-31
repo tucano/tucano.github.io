@@ -1,0 +1,7 @@
+{{- with site.Params.privacyEmail -}}
+  <a href="mailto:{{ . }}">{{ . }}</a>.{{ if strings.HasSuffix . "@simplelogin.com" }} SimpleLogin forwards messages sent to this address to my inbox.{{ end }}
+{{- else -}}
+  {{- range where site.Params.socialIcons "name" "linkedin" -}}
+    <a href="{{ .url }}" rel="noopener noreferrer">LinkedIn (private message)</a>.
+  {{- end -}}
+{{- end -}}

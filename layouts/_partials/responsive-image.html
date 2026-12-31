@@ -1,0 +1,13 @@
+{{- $image := .image -}}
+{{- $large := $image.Fit "1440x960 webp q80" -}}
+{{- $sources := slice -}}
+{{- range slice 360 720 }}
+  {{- if lt . $large.Width }}
+    {{- $variant := $image.Resize (printf "%dx webp q80" .) }}
+    {{- $sources = $sources | append (printf "%s %dw" $variant.RelPermalink .) }}
+  {{- end }}
+{{- end }}
+{{- $sources = $sources | append (printf "%s %dw" $large.RelPermalink $large.Width) }}
+<img src="{{ $large.RelPermalink }}" width="{{ $large.Width }}" height="{{ $large.Height }}"
+     srcset="{{ delimit $sources ", " }}" sizes="(max-width: 768px) 90vw, 720px"
+     alt="{{ .alt }}" decoding="async"{{ if .lazy }} loading="lazy"{{ end }}>

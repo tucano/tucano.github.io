@@ -1,0 +1,6 @@
+# {{ .Title }}
+
+[Source]({{ (.OutputFormats.Get "html").Permalink }}) · [ORCID](https://orcid.org/{{ .Params.orcid }})
+{{ range (partialCached "knowledge.html" .).publications }}
+- [{{ .title }}]({{ .permalink }}){{ with .journal }} — {{ . }}{{ end }}{{ with .date }} ({{ . }}){{ end }}{{ if findRE "^https?://" (.url | default "") }} · [{{ with .doi }}DOI {{ . }}{{ else }}Publication{{ end }}]({{ .url }}){{ end }}
+{{ end }}

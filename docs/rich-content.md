@@ -11,15 +11,8 @@ Hugo ships with several [Built-in Shortcodes](https://gohugo.io/content-manageme
 <!--more-->
 ---
 
-## YouTube Privacy Enhanced Shortcode
+## Video previews
 
-{{< youtube ZJthWmvUzzc >}}
-
-<br>
-
-
----
-
-## Vimeo preview shortcode {#vimeo-simple-shortcode}
-
-{{< vimeo-preview id="48912912" title="Sing Jan Swing - Kinetic Type" thumbnail="https://i.vimeocdn.com/video/337401969-979f0cc9f55fdf305fb8984e90d92639ec9d7ecc4c9dfbc6536e28edb43784ce-d_640?region=us" >}}
+Use the project front matter shown in the [README](../README.md#privacy-and-media).
+Keep the cover in the project bundle. Direct video links avoid automatic
+requests to YouTube or Vimeo and are included in Markdown exports.

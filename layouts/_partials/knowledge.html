@@ -1,0 +1,28 @@
+{{- /* Use HTML permalinks even when called from a plain-text output. */ -}}
+{{- $about := site.GetPage "/docs/about" -}}
+{{- $papers := site.GetPage "/papers" -}}
+{{- $orcid := printf "https://orcid.org/%s" $papers.Params.orcid -}}
+{{- $links := slice $orcid -}}
+{{- range site.Params.socialIcons }}{{ $links = $links | append .url }}{{ end -}}
+{{- $profile := dict "name" site.Params.author "alias" site.Params.label.text
+    "url" ($about.OutputFormats.Get "html").Permalink "links" $links
+    "bio" (strings.TrimSpace $about.RawContent) "orcid" $orcid -}}
+{{- $projects := slice -}}
+{{- range (site.GetPage "/projects").RegularPagesRecursive -}}
+  {{- $project := dict "title" .Title "description" .Description
+      "url" (.OutputFormats.Get "html").Permalink "markdown" (.OutputFormats.Get "md").Permalink
+      "date" (.Date.Format "2006-01-02") "authors" .Params.author "tags" .Params.tags
+      "content" (strings.TrimSpace .RawContent) "type" (.Params.schemaType | default "CreativeWork") -}}
+  {{- with .Params.video }}{{ $project = merge $project (dict "video" .) }}{{ end -}}
+  {{- with .Params.repository }}{{ $project = merge $project (dict "repository" .) }}{{ end -}}
+  {{- $projects = $projects | append $project -}}
+{{- end -}}
+{{- $publications := slice -}}
+{{- range partialCached "publications.html" $papers.Params.orcid $papers.Params.orcid -}}
+  {{- $work := merge . (dict "source" $orcid "permalink" (printf "%s#%s" ($papers.OutputFormats.Get "html").Permalink .id)) -}}
+  {{- if findRE "(?i)^https?://(dx[.])?doi[.]org/10[.]" (.url | default "") -}}
+    {{- $work = merge $work (dict "doi" (replaceRE "(?i)^https?://(dx[.])?doi[.]org/" "" .url)) -}}
+  {{- end -}}
+  {{- $publications = $publications | append $work -}}
+{{- end -}}
+{{- return dict "profile" $profile "projects" $projects "publications" $publications -}}

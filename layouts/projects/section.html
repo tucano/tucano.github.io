@@ -64,10 +64,12 @@
   {{- if not $image }}
     {{- with $images }}{{- $image = index . 0 }}{{- end }}
   {{- end }}
-  {{- $imageURL := "img/project-placeholder.png" | relURL }}
-  {{- with $image }}{{- $imageURL = .RelPermalink }}{{- end }}
   <figure class="entry-cover project-card-cover">
-    <img src="{{ $imageURL }}" width="720" height="240" alt="{{ $alt }}" decoding="async"{{ if $index }} loading="lazy"{{ end }}>
+    {{- if $image }}
+      {{ partial "responsive-image.html" (dict "image" $image "alt" $alt "lazy" (gt $index 0)) }}
+    {{- else }}
+      <img src="{{ "img/project-placeholder.png" | relURL }}" width="720" height="240" alt="" loading="lazy">
+    {{- end }}
   </figure>
   <header class="entry-header">
     <h2 class="entry-hint-parent">

@@ -1,0 +1,14 @@
+{{- if eq .Path "/docs/about" }}{{ partial "asciiart.html" . }}{{ end }}
+{{- with .Params.video }}
+  <figure class="video-preview">
+    <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+      {{- with $.Resources.Get $.Params.cover.image }}
+        {{ partial "responsive-image.html" (dict "image" . "alt" "" "lazy" true) }}
+      {{- end }}
+      <span>▶ Watch {{ .title }} on {{ if eq (urls.Parse .url).Host "www.youtube.com" }}YouTube{{ else }}Vimeo{{ end }} ↗</span>
+    </a>
+  </figure>
+{{- end }}
+{{- if and (in (slice "projects" "docs") .Section) (not .Params.searchHidden) }}
+  {{ partial "markdown-actions.html" . }}
+{{- end }}

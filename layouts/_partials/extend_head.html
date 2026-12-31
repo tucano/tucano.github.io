@@ -1,0 +1,11 @@
+{{- with .OutputFormats.Get "md" }}
+<link rel="alternate" type="text/markdown" href="{{ .Permalink }}">
+{{- end }}
+{{- if .IsHome }}
+  {{- $data := partialCached "knowledge.html" . }}
+  {{- range $key, $value := merge $data (dict "knowledge" $data) }}
+    {{- $file := resources.FromString (printf "api/%s.json" $key) (jsonify $value) }}
+    {{- $file.Publish }}
+  {{- end }}
+<link rel="alternate" type="application/json" href="{{ "api/knowledge.json" | absURL }}">
+{{- end }}

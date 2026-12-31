@@ -1,0 +1,48 @@
+{{- $data := partialCached "knowledge.html" . -}}
+{{- $person := dict "@type" "Person" "@id" (printf "%s#person" site.Home.Permalink)
+    "name" $data.profile.name "alternateName" $data.profile.alias
+    "url" $data.profile.url "sameAs" $data.profile.links -}}
+{{- $graph := slice -}}
+{{- if .IsHome -}}
+  {{- $graph = slice $person (dict "@type" "WebSite" "url" .Permalink "name" site.Title
+      "description" site.Params.description "publisher" (dict "@id" (index $person "@id"))) -}}
+{{- else if or .IsPage .IsSection -}}
+  {{- $crumbs := slice -}}
+  {{- range .Ancestors.Reverse | append . -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) -}}
+  {{- end -}}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $crumbs) -}}
+  {{- $entry := dict "@type" "WebPage" "url" .Permalink "name" .Title "description" .Description -}}
+  {{- if eq .Path "/docs/about" -}}
+    {{- $entry = merge $entry (dict "@type" "ProfilePage" "mainEntity" $person) -}}
+  {{- else if eq .Path "/papers" -}}
+    {{- $items := slice -}}
+    {{- range $i, $work := $data.publications -}}
+      {{- $paper := dict "@type" "ScholarlyArticle" "name" .title "url" .permalink -}}
+      {{- with .date }}{{ $paper = merge $paper (dict "datePublished" .) }}{{ end -}}
+      {{- with .journal }}{{ $paper = merge $paper (dict "isPartOf" (dict "@type" "Periodical" "name" .)) }}{{ end -}}
+      {{- with .doi }}{{ $paper = merge $paper (dict "identifier" .) }}{{ end -}}
+      {{- if findRE "^https?://" (.url | default "") }}{{ $paper = merge $paper (dict "sameAs" .url) }}{{ end -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "item" $paper) -}}
+    {{- end -}}
+    {{- $entry = merge $entry (dict "@type" "ItemList" "itemListElement" $items) -}}
+  {{- else if eq .Path "/projects" -}}
+    {{- $items := slice -}}
+    {{- range $i, $project := $data.projects -}}
+      {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" .url "name" .title) -}}
+    {{- end -}}
+    {{- $entry = merge $entry (dict "@type" "ItemList" "itemListElement" $items) -}}
+  {{- else if and .IsPage (eq .Section "projects") -}}
+    {{- $authors := slice -}}
+    {{- range .Params.author -}}
+      {{- $authors = $authors | append (dict "@type" (cond (eq . "Recipient Collective") "Organization" "Person") "name" .) -}}
+    {{- end -}}
+    {{- $entry = merge $entry (dict "@type" (.Params.schemaType | default "CreativeWork")
+        "author" $authors "datePublished" (.Date.Format "2006-01-02") "keywords" .Params.tags) -}}
+    {{- with .Params.repository }}{{ $entry = merge $entry (dict "codeRepository" .) }}{{ end -}}
+  {{- end -}}
+  {{- $graph = $graph | append $entry -}}
+{{- end -}}
+{{- with $graph }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end }}

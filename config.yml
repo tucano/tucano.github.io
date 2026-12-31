@@ -1,5 +1,5 @@
 baseURL: https://tucano.github.io/
-title: Tucano Profile Page
+title: Davide Rambaldi | Tucano
 theme: PaperMod
 publishDir: dist
 enableRobotsTXT: true
@@ -20,23 +20,26 @@ cascade:
       list: never
       render: never
 
-# The About page embeds ASCII art in HTML.
-markup:
-  goldmark:
-    renderer:
-      unsafe: true
-
 outputs:
-  home: [HTML, RSS, JSON]
+  home: [HTML, RSS, JSON, LLMS, LLMSFull, MD]
+  section: [HTML, RSS, MD]
+  page: [HTML, MD]
+
+module:
+  imports:
+    - path: github.com/gethugothemes/hugo-modules/llms-txt
 
 minify:
   minifyOutput: true
   disableXML: true
 
 params:
-  author: Tucano
-  description: Tucano profile page
-  keywords: [Blog, Portfolio, Software, Bioinformatics, Unity3D, Groovy, PaperMod]
+  privacyEmail: "tucano-privacy.flying025@simplelogin.com" # Public forwarding alias, with LinkedIn as fallback.
+  llms:
+    exclude: ["/search/", "/privacy/", "/archives/"]
+  author: Davide Rambaldi
+  description: Davide Rambaldi (Tucano), bioinformatician and software developer. Explore scientific publications, visualization tutorials and creative coding projects.
+  keywords: [Davide Rambaldi, Tucano, Bioinformatics, Scientific Visualization, Software Development, Unity3D, Blender]
   images: [img/cover.png]
   mainSections: [docs, papers, projects]
 
@@ -57,7 +60,7 @@ params:
     iconHeight: 40
 
   assets:
-    disableFingerprinting: true
+    disableFingerprinting: false
     favicon: "/img/favicon/favicon.ico"
     favicon16x16: "/img/favicon/favicon-16x16.png"
     favicon32x32: "/img/favicon/favicon-32x32.png"

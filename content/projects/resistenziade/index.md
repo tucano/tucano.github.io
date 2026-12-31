@@ -11,7 +11,6 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: false
-canonicalURL: "https://tucano.github.io/projects/resistenziade"
 hideSummary: false
 ShowReadingTime: false
 ShowBreadCrumbs: true
@@ -27,8 +26,6 @@ cover:
   relative: true     # To use relative path for cover image, used in hugo Page-bundles
   hidden: false
 ---
-
-# RESISTENZIADE
 
 Giorgio Peyronel:: events experienced over the years 1943-1945
 

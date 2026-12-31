@@ -1,0 +1,10 @@
+{{- with .OutputFormats.Get "md" }}
+<div class="markdown-actions">
+  <button type="button" hidden>Copy as Markdown</button>
+  <a href="{{ .RelPermalink }}">View Markdown</a>
+  <span role="status"></span>
+</div>
+{{- with resources.Get "js/markdown.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{- end }}

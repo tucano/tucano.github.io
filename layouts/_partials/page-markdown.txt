@@ -1,0 +1,12 @@
+# {{ .Title }}
+
+{{ with .Params.author }}{{ if reflect.IsSlice . }}{{ delimit . ", " }}{{ else }}{{ . }}{{ end }} · {{ end }}[Source]({{ (.OutputFormats.Get "html").Permalink }})
+{{ with .Date }}Published {{ .Format "2006-01-02" }}
+{{ end }}{{ with .Params.tags }}Topics — {{ delimit . ", " }}
+{{ end }}
+{{ with .Description }}> {{ . }}
+
+{{ end }}{{ strings.TrimSpace .RawContent }}
+{{ with .Params.video }}
+[Watch {{ .title }}]({{ .url }})
+{{ end }}

@@ -1,0 +1,13 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+{{ range (partialCached "knowledge.html" .).profile.links }}- {{ . }}
+{{ end }}
+{{ range slice "docs" "projects" }}
+{{ range (site.GetPage .).RegularPagesRecursive }}
+{{ partial "page-markdown.txt" . | htmlUnescape }}
+---
+{{ end }}
+{{ end }}
+{{ partial "papers-markdown.txt" (site.GetPage "/papers") | htmlUnescape }}

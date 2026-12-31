@@ -1,7 +1,15 @@
 ---
+schemaType: TechArticle
+cover:
+  image: bacteriophage.png
+  relative: true
+  alt: Bacteriophage rendered in Blender
+video:
+  title: Blender for Science
+  url: https://www.youtube.com/watch?v=LNLLu8SQlWc
 title: "Blender4science"
 date: 2025-11-16
-description: "tutorials and workflows that can be useful for the production of scientific video and images."
+description: "Blender tutorials and workflows for scientific images and videos."
 summary: ""
 author: ["Davide Rambaldi"]
 tags: ["3D", "Blender", "Molecular Nodes", "Tutorial"]
@@ -20,8 +28,4 @@ ShowRssButtonInSectionTermList: true
 UseHugoToc: true
 ---
 
-# BLENDER FOR SCIENCE
-
-https://tucano.github.io/blender4science/
-
-{{< youtube LNLLu8SQlWc>}}
+[Blender for Science](https://tucano.github.io/blender4science/)

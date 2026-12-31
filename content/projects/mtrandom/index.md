@@ -1,4 +1,6 @@
 ---
+schemaType: SoftwareSourceCode
+repository: https://github.com/tucano/MTRandom
 title: "MTRandom"
 date: 2012-04-17
 description: "An alternative Random library for Unity3d designed to generate uniform Pseudo-Random deviates"
@@ -11,7 +13,6 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: false
-canonicalURL: "https://tucano.github.io/projects/mtrandom"
 hideSummary: false
 ShowReadingTime: false
 ShowBreadCrumbs: true
@@ -28,13 +29,11 @@ cover:
   hidden: false
 ---
 
-# MTRandom
-
 In Unity3d there is already a Random number generator based on the platform-specific random generator.
 Here we present an alternative Random library for Unity3d designed to generate uniform Pseudo-Random deviates.
 The library use a fast PRNG (Mersenne-Twister) to generate: Floating Numbers in range [0-1] and in range [n-m], Vector2 and Vector3 data types.
 The library comes with some special functions designed specifically for a game design framework: Shuffle Bag, Dice, Random Color.
 
-#### REPOSITORY
+## Repository
 
 [MTRandom](https://github.com/tucano/MTRandom)

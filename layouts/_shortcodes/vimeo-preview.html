@@ -1,9 +1,11 @@
-{{- $title := .Get "title" -}}
-<p class="vimeo-preview">
-  <a href="https://vimeo.com/{{ .Get "id" }}" target="_blank" rel="noopener">
+{{- /* Legacy shortcode for local page-bundle thumbnails only. */ -}}
+<p class="video-preview">
+  <a href="https://vimeo.com/{{ .Get "id" }}" target="_blank" rel="noopener noreferrer">
     {{- with .Get "thumbnail" }}
-    <img src="{{ . }}" alt="" loading="lazy">
+      {{- with $.Page.Resources.Get . }}
+        {{ partial "responsive-image.html" (dict "image" . "alt" "" "lazy" true) }}
+      {{- end }}
     {{- end }}
-    <span>Watch {{ $title }} on Vimeo</span>
+    <span>Watch {{ .Get "title" }} on Vimeo</span>
   </a>
 </p>

@@ -3,16 +3,21 @@
 	outline: 2px solid var(--primary);
 }
 
-.asciiart {
-	margin: auto;
-	font-family: monospace;
+/* Center the original 82-column canvas, never the individual lines. */
+.asciiart pre {
+	width: 82ch;
+	margin-inline: auto;
+	font: min(1.65vw, 14px)/1 monospace;
+	font-variant-ligatures: none;
 	white-space: pre;
-	font-size: 1vw;
-	line-height: 1;
-	text-align: center;
+	text-align: left;
 }
 
-.post-content .vimeo-preview img {
+.video-preview img {
+	max-height: 55vh;
+	object-fit: contain;
+	width: 100%;
+	height: auto;
 	max-width: min(100%, 640px);
 	margin: 0 0 0.5rem;
 }
@@ -51,4 +56,36 @@
 	margin-top: 0.5rem;
 	color: var(--secondary);
 	font-size: 0.875rem;
+}
+
+.video-preview {
+	margin: var(--gap) 0;
+}
+
+.video-preview span {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.markdown-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+	margin-block: var(--gap);
+	font-size: 0.875rem;
+	color: var(--secondary);
+}
+
+.markdown-actions :is(a, button) {
+	padding: 0.55rem 0.8rem;
+	border: 1px solid var(--tertiary);
+	border-radius: var(--radius);
+	color: var(--primary);
+	font: inherit;
+	cursor: pointer;
+}
+
+.markdown-actions :is(a, button):hover {
+	background: var(--code-bg);
 }

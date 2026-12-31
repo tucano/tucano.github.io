@@ -1,4 +1,7 @@
 ---
+video:
+  title: "Useless Machine 0.3"
+  url: https://vimeo.com/207919183
 title: "Uselessmachine"
 date: 2017-03-11
 description: "A mobile sandbox game"
@@ -18,7 +21,6 @@ TocOpen: false
 draft: false
 hidemeta: false
 comments: false
-canonicalURL: "https://tucano.github.io/projects/uselessmachine"
 hideSummary: false
 ShowReadingTime: false
 ShowBreadCrumbs: true
@@ -35,8 +37,4 @@ cover:
   hidden: false
 ---
 
-# USELESS MACHINE
-
 The prototype for a mobile games based on Rube Goldberg machines.
-
-{{< vimeo-preview id="207919183" title="Useless Machine 0.3" thumbnail="https://i.vimeocdn.com/video/623123690-152baa49d5d613c681ed867cbcf4f8ffec57368d9c751270431652a94e11b992-d_295x166?region=us" >}}
